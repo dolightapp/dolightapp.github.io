@@ -231,6 +231,30 @@ a{color:inherit}
 .scr-off .sm{margin:0;color:#a9aebb;font-size:15px}
 .ghost{width:100%;display:grid;gap:8px;margin-top:14px}
 .ghost i{display:block;height:40px;border-radius:8px;border:1px dashed #ffffff26;background:#ffffff06}
+/* Room lighting: the whole section is a dark room until the switch is on, then it fills with warm light */
+.stage{background:#0a0c11;transition:background .9s ease}
+.stage .demo2 h2,.stage .steps3 li,.stage .demo-cta small{transition:color .9s ease}
+.stage.lit{background:radial-gradient(90% 70% at 70% 25%,#fff7dd,#fbecc0 55%,#f4dd9d)}
+.stage.lit .demo2 h2{color:#171a22}
+.stage.lit .steps3 li{color:#3b3f4a}
+.stage.lit .steps3 b{background:#0000000f;color:#171a22}
+.stage.lit .steps3 li.s3 b{background:var(--lamp);color:#1a1405}
+.stage.lit .demo-cta small{color:#5a5f6d}
+.stage.lit .md{color:#c8372a}
+.stage .card{transition:box-shadow .9s,border-color .9s}
+.stage.lit .card{background:#fffaf0;border-color:#0000001a;box-shadow:0 24px 50px #8a6a1a40}
+.stage.lit .wall{background:radial-gradient(120% 90% at 50% 25%,#fff3c4,#ecd48c 55%,#d9bc6c)}
+.stage.lit .cap{color:#3a2c05}
+.stage .card{transition:background .9s,box-shadow .9s,border-color .9s}
+.scr-off{background:radial-gradient(120% 80% at 50% 0%,#151925,#0c0e14)}
+.worry{list-style:none;margin:10px 0 0;padding:0;width:100%;display:grid;gap:8px}
+.worry li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:8px;border:1px dashed #ffffff26;background:#ffffff08;color:#b9bdc8;font-size:15px;text-align:left}
+.worry li::before{content:"?";flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:700 12px Inter,sans-serif;color:#7d8291;border:1px solid #ffffff2e}
+.scene .screen{min-height:450px}
+.scr-off{padding:20px 22px;gap:8px}
+.scr-off .big{font-size:24px}
+.wsrc{margin:6px 0 0;font-size:12px;color:#7d8291}
+.wsrc a{color:#a9aebb}
 .scr-on{opacity:0;display:flex;flex-direction:column;background:linear-gradient(160deg,light-dark(#eef3fd,#1d2536),light-dark(#f9fbff,#171c28) 60%)}
 .on .scr-off{opacity:0;pointer-events:none}.on .scr-on{opacity:1}
 .onbar{padding:10px 16px;font-size:14px;font-weight:600;background:light-dark(#fff6dc,#2a2516);color:light-dark(#6b4e00,#ffe08a)}
@@ -268,7 +292,12 @@ a{color:inherit}
           <span style="font-size:28px">⏳</span>
           <p class="big"><span class="md">To Do</span> is retiring.<br>Where will your lists go?</p>
           <p class="sm">The apps stop working June 30, 2027.</p>
-          <div class="ghost" aria-hidden="true"><i></i><i></i><i></i></div>
+          <ul class="worry">
+            <li>Nothing moves over on its own.</li>
+            <li>Shared family lists fall apart.</li>
+            <li>No replacement for personal accounts.</li>
+          </ul>
+          <p class="wsrc">What To Do users face, per <a href="https://support.microsoft.com/en-us/planner/to-do-to-planner" target="_blank" rel="noopener">Microsoft's notice</a> and <a href="https://office-watch.com/?p=78246" target="_blank" rel="noopener">news coverage</a></p>
         </div>
         <div class="scr-on" aria-hidden="true">
           <div class="onbar">💡 Now in DoLight · all 52 tasks moved</div>
@@ -279,7 +308,7 @@ a{color:inherit}
             <li style="transition-delay:.25s"><span class="c"></span><span class="t">Pick up dry cleaning<small>Groceries · Repeats weekly</small></span><span class="s off">☆</span></li>
             <li style="transition-delay:.35s"><span class="c"></span><span class="t">Send invoice to Dana<small>Work · Note</small></span><span class="s">★</span></li>
           </ul>
-          <p class="moved">✓ Nothing left behind.</p>
+          <p class="moved">✓ Nothing left behind. Same lists, same look, nothing to relearn.</p>
         </div>
       </div>
     </div>
@@ -635,7 +664,8 @@ footer p{margin:0 0 6px;max-width:90ch}
   const d=new Date();
   document.getElementById("today").textContent=d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
   const scene=document.getElementById("scene"),flip=document.getElementById("flip"),cap=document.getElementById("cap");
-  const set=on=>{scene.classList.toggle("on",on);scene.classList.toggle("off",!on);flip.setAttribute("aria-pressed",String(on));cap.textContent=on?"You're home ✓":"Tap the switch";};
+  const room=scene.closest("section");
+  const set=on=>{scene.classList.toggle("on",on);room.classList.toggle("lit",on);scene.classList.toggle("off",!on);flip.setAttribute("aria-pressed",String(on));cap.textContent=on?"You're home ✓":"Tap the switch";};
   cap.addEventListener("click",()=>{ if(scene.classList.contains("hinting")) flip.click(); });
   const stopHint=()=>scene.classList.remove("hinting");
   flip.addEventListener("click",()=>{stopHint();set(flip.getAttribute("aria-pressed")!=="true");});
