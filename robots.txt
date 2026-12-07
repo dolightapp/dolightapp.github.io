@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dolight.app/sitemap.xml
