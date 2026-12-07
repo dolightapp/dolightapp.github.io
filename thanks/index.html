@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You're in · DoLight</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#171b26">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23ffc83d%27/%3E%3Crect x=%2726%27 y=%2714%27 width=%2712%27 height=%2736%27 rx=%275%27 fill=%27%23171b26%27/%3E%3Crect x=%2729%27 y=%2717%27 width=%276%27 height=%2715%27 rx=%273%27 fill=%27%23fff8e6%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#171b26;color:#eef0f5;font:17px/1.55 Inter,system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:40px 20px 56px}
+h1{font:700 clamp(30px,7vw,40px)/1.1 Outfit,sans-serif;margin:0 0 12px;color:#fff}
+p{margin:0 0 16px;color:#cfd3dd}
+.card{background:#1f2433;border:1px solid #ffffff1f;border-radius:18px;padding:20px;margin:24px 0}
+.card h2{font:600 20px/1.3 Outfit,sans-serif;margin:0 0 6px;color:#fff}
+.link{display:block;width:100%;margin:12px 0;padding:12px 14px;border-radius:10px;border:1px solid #ffc83d66;background:#12141b;color:#ffe08a;font:600 16px Inter,sans-serif;text-align:center;word-break:break-all}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:13px 12px;border-radius:999px;border:0;font:700 16px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.main{grid-column:1/-1;background:#ffc83d;color:#1a1405}
+.btn.alt{background:#ffffff14;color:#eef0f5}
+.tiers{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tiers li{display:flex;gap:12px;align-items:baseline}
+.tiers b{flex:none;min-width:74px;padding:3px 10px;border-radius:999px;background:#ffffff14;color:#fff;font:700 13px Inter,sans-serif;text-align:center}
+.tiers li.top b{background:#ffc83d;color:#1a1405}
+.ok{min-height:22px;margin:8px 0 0;font-size:14px;color:#7ee2a8;text-align:center}
+small{color:#8d93a3;font-size:14px}
+a{color:#ffe08a}
+</style>
+</head>
+<body>
+<main>
+<h1>You're in. Your founding spot is saved.</h1>
+<p>We'll email you when DoLight is ready to move your lists, months before Microsoft To Do closes on June 30, 2027. Nothing to pay today.</p>
+
+<div class="card">
+  <h2>Know someone who uses To Do?</h2>
+  <p>Send them your personal link. Everyone who joins with it is counted for you.</p>
+  <ul class="tiers">
+    <li><b>1 friend</b><span>You move to the front of the line.</span></li>
+    <li class="top"><b>3 friends</b><span>Every Plus upgrade free, for the first 100 people who get there.</span></li>
+  </ul>
+  <div class="link" id="mylink">dolight.app</div>
+  <div class="btns">
+    <button class="btn main" id="share" type="button">Share my link</button>
+    <a class="btn alt" id="sms" href="#">Text it</a>
+    <a class="btn alt" id="mail" href="#">Email it</a>
+  </div>
+  <p class="ok" id="ok" role="status"></p>
+</div>
+
+<p><small>Save this page or copy your link now, so you can share it later. Questions? <a href="mailto:hello.dolight@gmail.com">hello.dolight@gmail.com</a></small></p>
+<p><small><a href="/">Back to dolight.app</a></small></p>
+</main>
+<script>
+(function(){
+  var p=new URLSearchParams(location.search), c=(p.get("c")||"").replace(/[^A-Za-z0-9_-]/g,"").slice(0,24);
+  var url="https://dolight.app/"+(c?"?ref="+c:"");
+  var msg="Microsoft is shutting down To Do next June. I joined the waitlist for DoLight, a free replacement that looks the same and moves your lists over. If you use To Do, here's my link: ";
+  document.getElementById("mylink").textContent=url.replace("https://","");
+  document.getElementById("sms").href="sms:?&body="+encodeURIComponent(msg+url);
+  document.getElementById("mail").href="mailto:?subject="+encodeURIComponent("Before Microsoft To Do shuts down")+"&body="+encodeURIComponent(msg+url);
+  var ok=document.getElementById("ok");
+  function copy(){
+    if(navigator.clipboard){navigator.clipboard.writeText(msg+url).then(function(){ok.textContent="Copied. Paste it anywhere.";},function(){ok.textContent="Press and hold your link above to copy it.";});}
+    else ok.textContent="Press and hold your link above to copy it.";
+  }
+  document.getElementById("share").addEventListener("click",function(){
+    if(navigator.share){navigator.share({title:"DoLight",text:msg,url:url}).catch(function(){});}
+    else copy();
+  });
+  document.getElementById("mylink").addEventListener("click",copy);
+})();
+</script>
+</body>
+</html>
