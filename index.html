@@ -49,6 +49,7 @@ a{color:inherit}
 .hero{display:grid;gap:clamp(24px,4vw,48px);margin-top:clamp(24px,4vw,48px)}
 .hero h1{font-size:clamp(34px,5vw,52px);font-weight:700;max-width:16ch}
 .hero p.lead b.pl{color:#fff;font-weight:600}
+.hero p.lead b.wl{color:#fff;font-weight:700}
 .hero p.lead{font-size:18px;color:#cfd3dd;max-width:56ch;margin:16px 0 24px}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
 .cta small{color:#a9aebb;font-size:14px}
@@ -122,7 +123,7 @@ a{color:inherit}
           <div class="cd" id="cd"><div><b id="cdD">--</b><small>days</small></div><div><b id="cdH">--</b><small>hrs</small></div><div><b id="cdM">--</b><small>min</small></div><div><b id="cdS">--</b><small>sec</small></div></div>
           <span class="cdl">until <span class="md">To Do</span> <b>stops working</b> on June 30, 2027</span>
         </div>
-        <p class="lead">Picture July 1, 2027. <span class="md">To Do</span> is gone, but your lists aren't. They're in DoLight, looking just like home. You sign in once, everything moves over, and it all stays free. <b class="pl">Plus the upgrades you've wanted for years.</b></p>
+        <p class="lead">Microsoft won't move your lists for you. <b class="wl">DoLight will.</b> Sign in once and every list comes over, looking just like home and still free. <b class="pl">Plus the upgrades you've wanted for years.</b></p>
         <div class="cta">
           <a class="btn" id="joinTop" href="#join">Reserve my founding spot</a>
           <small>Free to join · Pay nothing today · Opens a short sign-up form</small>
@@ -479,10 +480,10 @@ a{color:inherit}
 .found2 ul{margin:14px 0 0;padding-left:20px;color:var(--soft)}
 .found2 li{margin:8px 0}
 .found2 li b{color:var(--ink)}
-.found2 li.hl{list-style:none;margin:12px 0 12px -20px;padding:12px 14px;border-radius:14px;background:#ffc83d1f;border:1px solid #ffc83d;color:var(--ink);animation:glowbox 3.2s ease-in-out infinite}
-@keyframes glowbox{0%,100%{box-shadow:0 0 0 0 #ffc83d00,0 0 10px #ffc83d40}50%{box-shadow:0 0 0 3px #ffc83d33,0 0 26px #ffc83d99}}
-.hero p.lead b.pl{animation:glowtext 3.2s ease-in-out infinite}
-@keyframes glowtext{0%,100%{text-shadow:0 0 6px #ffc83d33}50%{text-shadow:0 0 14px #ffc83dcc,0 0 2px #ffc83d}}
+.found2 li.hl{margin:18px 0 8px;border-radius:4px;background:var(--hlbg);--hlbg:light-dark(#ffedbe,#463d27);color:var(--ink);animation:glowbox 3.6s ease-in-out infinite}
+@keyframes glowbox{0%,100%{box-shadow:0 0 0 8px var(--hlbg),0 0 6px 8px #ffc83d1a}50%{box-shadow:0 0 0 8px var(--hlbg),0 0 18px 9px #ffc83d59}}
+.hero p.lead b.pl{animation:glowtext 5s ease-in-out infinite}
+@keyframes glowtext{0%,100%{text-shadow:0 0 4px #ffc83d1a}50%{text-shadow:0 0 9px #ffc83d59}}
 .fcard{background:var(--night);color:#eef0f5;border-radius:20px;padding:26px;border:2px solid var(--lamp);box-shadow:0 0 0 6px #ffc83d26;display:flex;flex-direction:column;gap:14px}
 .fcard .mrow b{color:#fff}
 .fcard .btn{width:100%}
@@ -496,10 +497,10 @@ a{color:inherit}
       <div class="big">$39 <small>once, instead of $24.99 every year</small></div>
       <ul>
         <li><b>The upgrades you asked Microsoft for.</b> Calendar view, planning tomorrow tonight, due dates on steps, more than one reminder and smarter repeats.</li>
-        <li class="hl"><b>Every future upgrade, included.</b> Whatever we add to Plus later is yours too. You never pay again.</li>
         <li><b>First to move.</b> Your lists are settled in early 2027, months before <span class="md">To Do</span> closes.</li>
         <li><b>A say in what we build next.</b> Founding members vote on which upgrades come first.</li>
         <li><b>Pay nothing today.</b> You're charged only when DoLight launches.</li>
+        <li class="hl"><b>Every future upgrade, included.</b> Whatever we add to Plus later is yours too. You never pay again.</li>
       </ul>
     </div>
     <div class="fcard">
