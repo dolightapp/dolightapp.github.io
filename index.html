@@ -179,7 +179,7 @@ a{color:inherit}
 .hinting .glow{animation:flick 1.8s ease-in-out infinite}
 .hinting .plate::after{animation:ring 1.8s ease-out infinite}
 .hinting .cap{background:var(--lamp);color:#1a1405;padding:9px 18px;border-radius:999px;font-weight:700;font-size:16px;cursor:pointer;animation:capglow 1.6s ease-in-out infinite}
-.hinting .cap::before{content:"▲ ";font-size:12px}
+.hinting .cap::before{content:"◀ ";font-size:12px}
 @keyframes capglow{0%,100%{box-shadow:0 0 0 0 #ffc83d00,0 0 14px #ffc83d66;transform:scale(1)}50%{box-shadow:0 0 0 8px #ffc83d26,0 0 28px #ffc83dcc;transform:scale(1.06)}}
 @keyframes nudge{0%,55%,100%{transform:rotateX(-40deg)}25%{transform:rotateX(-8deg)}}
 @keyframes flick{0%,55%,100%{opacity:0}22%,30%{opacity:.75}}
@@ -274,81 +274,79 @@ a{color:inherit}
  .doom{padding:12px}.dbox{padding:16px 14px;gap:8px}.dlist li{padding:7px 10px}
 }
 </style>
-<section class="band stage" aria-label="How the switch works">
-  <div class="wrap">
-    <h2 class="stitle">Switching is as easy as flipping a switch.</h2>
-    <p class="ssub">Tap it and watch your <span class="md">To Do</span> lists move into DoLight, looking just like home.</p>
-    <div class="scene off hinting" id="scene">
+<style>
+.demo2{display:grid;gap:clamp(24px,4vw,56px);align-items:center}
+@media(min-width:900px){.demo2{grid-template-columns:minmax(0,1fr) minmax(0,420px)}}
+.demo2 h2{font-size:clamp(28px,3.6vw,42px);color:#fff;margin:0 0 14px}
+.steps3{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
+.steps3 li{display:flex;gap:12px;align-items:baseline;color:#cfd3dd;font-size:17px}
+.steps3 b{flex:none;font:700 13px Inter,sans-serif;letter-spacing:.06em;padding:3px 9px;border-radius:999px;background:#ffffff14;color:#eef0f5}
+.steps3 li.s3 b{background:var(--lamp);color:#1a1405}
+.card.scene{display:block;gap:0}
+.card{border-radius:24px;overflow:hidden;background:#151821;border:1px solid #ffffff1f;box-shadow:0 30px 60px #0009;max-width:420px;width:100%;justify-self:center}
+.card .wall{border-radius:0;flex-direction:row;gap:18px;padding:18px 20px;justify-content:center}
+.card .plate{zoom:.5}
+.card .cap{font-size:15px}
+.card .legend,.card .appbar{display:none}
+.screen{position:relative;min-height:400px;background:var(--paper);color:var(--ink)}
+.scr-off,.scr-on{position:absolute;inset:0;transition:opacity .6s ease}
+.scr-off{background:#1b1f2a;color:#eef0f5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;gap:10px}
+.scr-off .big{font:600 26px/1.2 Outfit,sans-serif;color:#fff;margin:0}
+.scr-off .sm{margin:0;color:#a9aebb;font-size:15px}
+.ghost{width:100%;display:grid;gap:8px;margin-top:14px}
+.ghost i{display:block;height:40px;border-radius:8px;border:1px dashed #ffffff26;background:#ffffff06}
+.scr-on{opacity:0;display:flex;flex-direction:column;background:linear-gradient(160deg,light-dark(#eef3fd,#1d2536),light-dark(#f9fbff,#171c28) 60%)}
+.on .scr-off{opacity:0;pointer-events:none}.on .scr-on{opacity:1}
+.onbar{padding:10px 16px;font-size:14px;font-weight:600;background:light-dark(#fff6dc,#2a2516);color:light-dark(#6b4e00,#ffe08a)}
+.scr-on .mhead{padding:16px 18px 6px}.scr-on .mhead h3{font-size:26px}
+.scr-on .tasks{padding:0 14px}
+.scr-on .moved{margin:12px 18px 16px}
+.demo-cta{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.demo-cta small{color:#a9aebb;font-size:14px}
+.scr-on .tasks li:nth-child(n+4){display:none}
+@media(max-width:899px){.demo2>div:first-child{display:contents}.demo2 h2{order:1;margin:0}.demo2 .card{order:2}.demo2 .steps3{order:3;margin:0}.demo2 .demo-cta{order:4}.demo2{gap:20px}}
+</style>
+<section class="band stage" aria-label="See how switching works">
+  <div class="wrap demo2">
+    <div>
+      <h2>Switching is as easy as flipping a switch.</h2>
+      <ol class="steps3">
+        <li><b>OFF</b><span>Your <span class="md">To Do</span> lists today, with nowhere to go.</span></li>
+        <li><b>FLIP</b><span>Sign in once with Microsoft.</span></li>
+        <li class="s3"><b>ON</b><span>Same lists, same look, in DoLight. Nothing lost.</span></li>
+      </ol>
+      <div class="demo-cta"><a class="btn" id="joinMid" href="#join">Reserve my founding spot</a><small>Sample lists shown. DoLight is in development.</small></div>
+    </div>
+    <div class="card scene off hinting" id="scene">
       <div class="wall">
         <div class="glow"></div>
         <div class="plate">
           <span class="screw t"></span>
-          <button class="toggle" id="flip" aria-pressed="false" aria-label="Flip the switch to see your lists move over"><span class="knob"></span></button>
+          <button class="toggle" id="flip" aria-pressed="false" aria-label="Flip the switch to see your lists move into DoLight"><span class="knob"></span></button>
           <span class="screw b"></span>
         </div>
         <span class="cap" id="cap">Tap the switch</span>
-        <ul class="legend"><li class="lo"><b>OFF</b> <span class="md">To Do</span> today</li><li class="ln"><b>ON</b> DoLight</li></ul>
       </div>
-      <div class="app" aria-hidden="true">
-        <div class="appbar"><span class="ab-off">⏳ Your <span class="md">To Do</span> lists today · app retiring June 30, 2027</span><span class="ab-on">💡 Now in DoLight · all 52 tasks moved, nothing lost</span></div>
-        <div class="doom">
-          <div class="dbox">
-            <div class="dicon">⏳</div>
-            <h4><span class="md">To Do</span> is retiring. Where will your lists go?</h4>
-            <p class="dt">The apps stop working on June 30, 2027.</p>
-            <ul class="dlist">
-              <li>Groceries<span>no new home yet</span></li>
-              <li>Work<span>no new home yet</span></li>
-              <li>House projects<span>no new home yet</span></li>
-            </ul>
-            <p class="dq">Flip the switch to give them one.</p>
-          </div>
+      <div class="screen" aria-live="polite">
+        <div class="scr-off">
+          <span style="font-size:28px">⏳</span>
+          <p class="big"><span class="md">To Do</span> is retiring.<br>Where will your lists go?</p>
+          <p class="sm">The apps stop working June 30, 2027.</p>
+          <div class="ghost" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
-        <aside class="side">
-          <div class="me"><b>JR</b><div><span>Jamie Reyes</span><small>jamie@example.com</small></div></div>
-          <div class="search">Search</div>
-          <ul class="lists">
-            <li class="cur"><span class="ic">☀</span>My Day<span class="n">4</span></li>
-            <li><span class="ic">☆</span>Important<span class="n">3</span></li>
-            <li><span class="ic">▦</span>Planned<span class="n">9</span></li>
-            <li><span class="ic">⌂</span>Tasks<span class="n">6</span></li>
-            <hr>
-            <li><span class="ic">≡</span>Work<span class="n">18</span></li>
-            <li class="grp">▾ Home</li>
-            <li class="in"><span class="ic">≡</span>Groceries<span class="n">12</span></li>
-            <li class="in"><span class="ic">≡</span>House projects<span class="n">7</span></li>
-            <li class="new"><span class="ic">+</span>New list</li>
-          </ul>
-        </aside>
-        <div class="main">
-          <div class="mhead"><div><h3>My Day</h3><div class="date" id="today"></div></div><span class="bulb" title="Suggestions">💡</span></div>
-          <div class="add"><b>+</b>Add a task</div>
+        <div class="scr-on" aria-hidden="true">
+          <div class="onbar">💡 Now in DoLight · all 52 tasks moved</div>
+          <div class="mhead"><div><h3>My Day</h3><div class="date" id="today"></div></div><span class="bulb">💡</span></div>
           <ul class="tasks">
             <li class="sel" style="transition-delay:.05s"><span class="c"></span><span class="t">Renew car registration<small>Tasks · Due Fri · 2 of 3</small></span><span class="s">★</span></li>
             <li style="transition-delay:.15s"><span class="c"></span><span class="t">Call the dentist<small>Reminder 9:00 AM</small></span><span class="s off">☆</span></li>
             <li style="transition-delay:.25s"><span class="c"></span><span class="t">Pick up dry cleaning<small>Groceries · Repeats weekly</small></span><span class="s off">☆</span></li>
             <li style="transition-delay:.35s"><span class="c"></span><span class="t">Send invoice to Dana<small>Work · Note</small></span><span class="s">★</span></li>
           </ul>
-          <div class="done">› Completed 3</div>
-          <div class="moved">✓ All 52 tasks in 7 lists moved over. Nothing left behind.</div>
+          <p class="moved">✓ Nothing left behind.</p>
         </div>
-        <aside class="det">
-          <div class="card">
-            <div class="ttl"><span class="c" style="width:18px;height:18px;border-radius:50%;border:1.5px solid #3d6fd6;display:inline-block;flex:none"></span>Renew car registration<span style="margin-left:auto;color:#3d6fd6">★</span></div>
-            <div class="stp dn"><i></i>Find renewal notice</div>
-            <div class="stp dn"><i></i>Get emissions test</div>
-            <div class="stp"><i></i>Pay online</div>
-            <div class="nx">+ Next step</div>
-          </div>
-          <div class="card row on2">☀ Added to My Day</div>
-          <div class="card"><div class="row">🔔 Remind me</div><div class="row on2" style="margin-top:8px">▦ Due Fri, Dec 11</div><div class="row" style="margin-top:8px">↻ Repeat</div></div>
-          <div class="card row">📎 Add file</div>
-          <div class="card note">Plate 7XK-201. Bring insurance card.</div>
-        </aside>
       </div>
     </div>
-    <div class="midcta"><p class="hint">Flip the switch. That's how switching to DoLight is meant to feel.</p><a class="btn" id="joinMid" href="#join">Reserve my founding spot</a></div>
-    <p class="sample">Sample lists shown. DoLight is in development; this is a preview of the plan.</p>
   </div>
 </section>
 
