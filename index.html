@@ -29,8 +29,8 @@ a{color:inherit}
 .btn:hover{background:#ffd45f}.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="canonical" href="https://dolightapp.github.io/">
-<meta property="og:url" content="https://dolightapp.github.io/">
+<link rel="canonical" href="https://dolight.app/">
+<meta property="og:url" content="https://dolight.app/">
 </head>
 <body>
 
@@ -686,7 +686,7 @@ footer p{margin:0 0 6px;max-width:90ch}
     io.observe(flip);
   } else go();
   /* Share: phone share sheet when available, otherwise copy the link. Update SHARE_URL when the site moves. */
-  const SHARE_URL="https://dolightapp.github.io";
+  const SHARE_URL="https://dolight.app";
   const SHARE_TEXT="Microsoft To Do shuts down June 30, 2027. DoLight moves all your lists over in one sign-in and keeps everything free. I joined the waitlist. If you join, put my email in \"Who invited you?\"";
   const rmsg=document.getElementById("rmsg");
   const copy=async()=>{ try{ await navigator.clipboard.writeText(SHARE_TEXT+" "+SHARE_URL); rmsg.textContent="Link copied. Paste it in a text, email or post."; }catch(e){ rmsg.textContent="Copy this link: "+SHARE_URL; } };
