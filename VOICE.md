@@ -32,7 +32,7 @@ Sample: "Microsoft is shutting down To Do next June. Annoying, sure. But your li
 - Sign articles "The DoLight team".
 
 ## Dry humor (added Dec 7, 2026, until changed)
-The voice is "Calm neighbor, with a dry sense of humor." The founder is South African, and a little dry, honest understatement keeps us sounding human.
+The voice is "Calm neighbor, with a dry sense of humor." A little dry, honest understatement keeps us sounding human.
 - At most one light, understated line, and only in some posts. Never forced.
 - No slang (no "lekker", "eish", "just now"). Most readers are in the US and UK.
 - Never joke at the expense of someone who's upset. Gentle eye-rolls at Microsoft are fine; mean jokes are not.
