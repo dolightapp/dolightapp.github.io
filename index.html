@@ -569,7 +569,7 @@ a{color:inherit}
         <button class="btn" id="shareBtn" type="button">Share DoLight</button>
         <button class="btn2" id="copyBtn" type="button">Copy link</button>
       </div>
-      <p class="rhow" id="rmsg">Join first, then share. Your friends type your email under "Did a friend send you?" on the sign-up form, and you both move up the line.</p>
+      <p class="rhow" id="rmsg">Join first. You'll get your own invite link right away. Everyone who joins with it is counted for you, and you both move up the line.</p>
     </div>
     <ul class="tiers">
       <li><span class="ppl"><i></i></span><div><b>1 friend joins: move first</b><span>You're in the very first group to get DoLight.</span></div></li>
@@ -681,7 +681,7 @@ footer p{margin:0 0 6px;max-width:90ch}
   } else go();
   /* Share: phone share sheet when available, otherwise copy the link. Update SHARE_URL when the site moves. */
   const SHARE_URL="https://dolight.app";
-  const SHARE_TEXT="Microsoft To Do shuts down June 30, 2027. DoLight moves all your lists over in one sign-in and keeps everything free. I joined the waitlist. If you join, put my email under \"Did a friend send you?\" and we both skip ahead in line.";
+  const SHARE_TEXT="Microsoft is shutting down To Do next June. I joined the waitlist for DoLight, a free replacement that looks the same and moves your lists over.";
   const rmsg=document.getElementById("rmsg");
   const copy=async()=>{ try{ await navigator.clipboard.writeText(SHARE_TEXT+" "+SHARE_URL); rmsg.textContent="Link copied. Paste it in a text, email or post."; }catch(e){ rmsg.textContent="Copy this link: "+SHARE_URL; } };
   document.getElementById("copyBtn").addEventListener("click",copy);
