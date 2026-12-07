@@ -179,7 +179,7 @@ a{color:inherit}
 .hinting .glow{animation:flick 1.8s ease-in-out infinite}
 .hinting .plate::after{animation:ring 1.8s ease-out infinite}
 .hinting .cap{background:var(--lamp);color:#1a1405;padding:9px 18px;border-radius:999px;font-weight:700;font-size:16px;cursor:pointer;animation:capglow 1.6s ease-in-out infinite}
-.hinting .cap::before{content:"◀ ";font-size:12px}
+.hinting .cap::before{content:"▲ ";font-size:12px}
 @keyframes capglow{0%,100%{box-shadow:0 0 0 0 #ffc83d00,0 0 14px #ffc83d66;transform:scale(1)}50%{box-shadow:0 0 0 8px #ffc83d26,0 0 28px #ffc83dcc;transform:scale(1.06)}}
 @keyframes nudge{0%,55%,100%{transform:rotateX(-40deg)}25%{transform:rotateX(-8deg)}}
 @keyframes flick{0%,55%,100%{opacity:0}22%,30%{opacity:.75}}
@@ -265,7 +265,7 @@ a{color:inherit}
  .wall{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px 16px;padding:14px 12px;border-radius:0}
  .plate{zoom:.52}
  .wall .cap{font-size:15px}
- .hinting .cap::before{content:"◀ "}
+ .hinting .cap::before{content:"▲ "}
  .legend{width:100%;justify-content:center}
  .app{grid-template-columns:1fr;border-radius:0;min-height:0;box-shadow:none}
  .side{display:none}
@@ -284,7 +284,7 @@ a{color:inherit}
 .steps3 li.s3 b{background:var(--lamp);color:#1a1405}
 .card.scene{display:block;gap:0}
 .card{border-radius:24px;overflow:hidden;background:#151821;border:1px solid #ffffff1f;box-shadow:0 30px 60px #0009;max-width:420px;width:100%;justify-self:center}
-.card .wall{border-radius:0;flex-direction:row;gap:18px;padding:18px 20px;justify-content:center}
+.card .wall,.card.scene .wall{border-radius:0;flex-direction:column;flex-wrap:nowrap;gap:12px;padding:18px 20px 16px;justify-content:center;align-items:center}
 .card .plate{zoom:.5}
 .card .cap{font-size:15px}
 .card .legend,.card .appbar{display:none}
@@ -309,7 +309,7 @@ a{color:inherit}
 <section class="band stage" aria-label="See how switching works">
   <div class="wrap demo2">
     <div>
-      <h2>Switching is as easy as flipping a switch.</h2>
+      <h2>DoLight is as easy as flipping a switch.</h2>
       <ol class="steps3">
         <li><b>OFF</b><span>Your <span class="md">To Do</span> lists today, with nowhere to go.</span></li>
         <li><b>FLIP</b><span>Sign in once with Microsoft.</span></li>
