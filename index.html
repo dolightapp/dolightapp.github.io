@@ -232,7 +232,7 @@ a{color:inherit}
 .ghost{width:100%;display:grid;gap:8px;margin-top:14px}
 .ghost i{display:block;height:40px;border-radius:8px;border:1px dashed #ffffff26;background:#ffffff06}
 /* Room lighting: the whole section is a dark room until the switch is on, then it fills with warm light */
-.stage{background:#0a0c11;transition:background .9s ease}
+.stage{background:#0a0c11;transition:background .9s ease;padding-top:clamp(28px,5vw,64px)}
 .stage .demo2 h2,.stage .steps3 li,.stage .demo-cta small{transition:color .9s ease}
 .stage.lit{background:radial-gradient(90% 70% at 70% 25%,#fff7dd,#fbecc0 55%,#f4dd9d)}
 .stage.lit .demo2 h2{color:#171a22}
@@ -645,9 +645,8 @@ footer{font-size:13px;color:var(--soft)}
 footer p{margin:0 0 6px;max-width:90ch}
 </style>
 <footer class="band">
-  <p><a href="/microsoft-to-do-shutting-down/">Microsoft To Do is shutting down: what happens to your lists</a></p>
-  <p><a href="/export-microsoft-to-do/">How to export Microsoft To Do before it shuts down</a></p>
   <div class="wrap">
+    <p><a href="/microsoft-to-do-shutting-down/">Microsoft To Do is shutting down: what happens to your lists</a><br><a href="/export-microsoft-to-do/">How to export Microsoft To Do before it shuts down</a></p>
     <p>DoLight is an independent app, not affiliated with, endorsed by or sponsored by Microsoft. Microsoft and Microsoft To Do are trademarks of Microsoft Corporation, used here only to describe what DoLight works with.</p>
     <p>© 2026 DoLight</p>
   </div>
