@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DoLight: the Microsoft To Do alternative that feels like home</title>
+<meta name="description" content="Microsoft To Do is closing June 30, 2027. DoLight moves your lists over with one sign-in and keeps the layout you know. Join the free founding waitlist.">
+<meta property="og:title" content="Microsoft To Do is closing. Your lists don't have to.">
+<meta property="og:description" content="Move every list with one sign-in, keep the layout you know. Free founding waitlist: $39 once for every Plus upgrade, first 1,000 only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: calm reassurance for people losing an app they rely on
+   IDEA   a wall light switch: flip it once and the room (your lists) lights up, already arranged
+   PICTURE a large switch plate beside a familiar two-pane task app that fills in as the switch flips
+   COLOUR night ink ground, warm lamp yellow as the light, paper white app, one green tick for "moved"
+   TYPE   Outfit display + Inter text
+   LAYOUT laptop: title band over the switch + app picture full width; phone: title, picture, button */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f1,#12141b);--ink:light-dark(#171a22,#eef0f5);--soft:light-dark(#5a5f6d,#a9aebb);--lamp:#ffc83d;--lampdeep:#f2a900;--night:#171b26;--paper:light-dark(#ffffff,#1c2130);--line:light-dark(#e4e0d5,#2c3242);--ok:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--lamp);color:#1a1405;font-weight:600;font-size:17px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 2px 0 var(--lampdeep)}
+.btn:hover{background:#ffd45f}.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://dolightapp.github.io/">
+<meta property="og:url" content="https://dolightapp.github.io/">
+</head>
+<body>
+
+<style>
+.top{background:var(--night);color:#eef0f5}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:600 20px Outfit,sans-serif}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--lamp);box-shadow:0 0 18px #ffc83d88;display:block}
+.navl{display:flex;gap:18px}
+.nav a.small{font-size:15px;color:#cfd3dd;text-decoration:none}
+.hero{display:grid;gap:clamp(24px,4vw,48px);margin-top:clamp(24px,4vw,48px)}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:700;max-width:16ch}
+.hero p.lead b.pl{color:#fff;font-weight:600}
+.hero p.lead{font-size:18px;color:#cfd3dd;max-width:56ch;margin:16px 0 24px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.cta small{color:#a9aebb;font-size:14px}
+.chips{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{background:#ffffff14;border:1px solid #ffffff2e;color:#eef0f5;border-radius:999px;padding:6px 14px;font-size:15px}
+.chips li::before{content:"✓ ";color:var(--lamp);font-weight:700}
+.meter{margin-top:22px;max-width:520px}
+.mrow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}
+.mrow b{font-weight:600;color:#fff}.left{color:var(--lamp);font-variant-numeric:tabular-nums}
+.upd{color:#a9aebb;font-size:13px}
+.bar{height:10px;border-radius:99px;background:#ffffff1f;margin-top:8px;overflow:hidden}
+.bar .fill{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lampdeep),var(--lamp));border-radius:99px}
+.when{color:#cfd3dd;font-size:14px;margin:10px 0 0}
+.clock{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:20px 0 4px}
+.cd{display:flex;gap:8px}
+.cd div{min-width:64px;padding:8px 6px 6px;border-radius:10px;background:#ffffff10;border:1px solid #ffffff26;text-align:center}
+.cd b{display:block;font:700 28px/1 Outfit,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.cd small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a9aebb;margin-top:4px}
+.cdl{font-size:14px;color:#cfd3dd;max-width:22ch;line-height:1.35}
+.cdl b{color:#ff8a7a;font-weight:600}
+.why{background:var(--night);padding-top:clamp(8px,2vw,24px)}
+.whygrid{display:grid;gap:clamp(20px,3vw,32px)}
+@media(min-width:1000px){.whygrid{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:start}.whygrid .vq{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stitle2{font-size:clamp(26px,3.4vw,38px);color:#fff;margin:0 0 20px}
+.voices h2{font-size:clamp(22px,2.6vw,28px);color:#fff;margin-bottom:14px}
+.vq{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.vq li{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.vq q{font:500 17px/1.35 Outfit,sans-serif;color:#eef0f5;quotes:"\201C" "\201D"}
+.vq small{font-size:13px;color:#a9aebb;margin-top:auto}
+.vq small a{color:#cfd3dd}
+.vq li.ms{border-color:#ff8a7a55;background:#ff8a7a12}
+.answer{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;background:linear-gradient(90deg,#ffc83d24,#ffc83d08);border:1px solid #ffc83d55;border-radius:14px;padding:16px 18px}
+.answer b{font:700 20px Outfit,sans-serif;color:var(--lamp)}
+.answer span{color:#eef0f5;font-size:16px}
+.vnote{font-size:12.5px;color:#8b90a0;margin:10px 0 0}
+@media(max-width:900px){.vq{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.vq{grid-template-columns:1fr}.cd div{min-width:0;flex:1}.cd{width:100%}.cd b{font-size:24px}}
+.proof{background:#ffffff0b;border:1px solid #ffffff24;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.ptag{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#ff8a7a}
+.ptag i{width:8px;height:8px;border-radius:50%;background:#ff8a7a;box-shadow:0 0 0 4px #ff8a7a33}
+.proof blockquote{margin:0;font:600 clamp(22px,2.4vw,27px)/1.2 Outfit,sans-serif;color:#fff}
+.proof cite{display:block;font:400 14px Inter,sans-serif;color:#a9aebb;margin-top:8px;font-style:normal}
+.proof cite a{color:#cfd3dd}
+.proof ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;color:#dfe2ea}
+.proof li{display:flex;gap:10px}.proof li::before{content:"✕";color:#ff8a7a;font-weight:700;flex:none}
+.proof .yes{border-top:1px solid #ffffff1f;padding-top:12px;color:#eef0f5;font-size:15px}
+.proof .yes b{color:var(--lamp)}
+.md{color:light-dark(#c8352a,#ff7a6b);font-weight:inherit}
+.top .md,.stage .md,.plus .md,.join .md,.refer .md{color:#ff7a6b}
+.ticker{display:flex;align-items:stretch;margin:22px 0 4px;border:1px solid #ffffff1f;border-radius:12px;background:#ffffff08;overflow:hidden;max-width:100%}
+.tlab{flex:none;display:flex;align-items:center;padding:0 14px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1a1405;background:var(--lamp)}
+.tview{overflow:hidden;flex:1;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.ttrack{display:flex;width:max-content;animation:tick 70s linear infinite}
+.ttrack .dup{display:flex}
+.ticker:hover .ttrack,.ticker:focus-within .ttrack{animation-play-state:paused}
+.nwx{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:11px 26px 11px 18px;color:#eef0f5;text-decoration:none;font-size:15px;border-right:1px solid #ffffff14}
+.nwx b{color:var(--lamp);font-weight:600;font-size:13px}
+.nwx:hover{color:#fff;text-decoration:underline}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tview{overflow-x:auto}}
+.status{display:inline-block;font-size:14px;color:#1a1405;background:#ffe9a8;border-radius:999px;padding:4px 12px;margin-bottom:16px;font-weight:500}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <nav class="nav">
+      <div class="logo"><i></i>DoLight</div>
+      <span class="navl"><a class="small" href="#plus">What's new</a><a class="small" href="#founding">Founding offer</a></span>
+    </nav>
+    <div class="hero">
+      <div>
+        <span class="status">Coming early 2027 · Free founding waitlist</span>
+        <h1><span class="md">Microsoft To Do</span> is closing. Your lists don't have to.</h1>
+        <div class="ticker" aria-label="News headlines about the To Do shutdown"><span class="tlab">In the news</span><div class="tview"><div class="ttrack"><a class="nwx" href="https://support.microsoft.com/en-us/planner/to-do-to-planner" target="_blank" rel="noopener"><b>Microsoft Support</b>“Microsoft To Do is retiring.”</a><a class="nwx" href="https://thenextweb.com/news/microsoft-to-do-retiring-planner-personal-accounts-wunderlist" target="_blank" rel="noopener"><b>The Next Web</b>“Microsoft is retiring To Do, and personal users get no replacement”</a><a class="nwx" href="https://neowin.net/news/microsoft-is-killing-off-to-do-in-2027-leaving-personal-users-without-a-replacement" target="_blank" rel="noopener"><b>Neowin</b>“Microsoft is killing off To Do in 2027, leaving personal users without a replacement”</a><a class="nwx" href="https://www.xda-developers.com/microsoft-is-killing-off-to-do-and-some-people-dont-like-whats-replacing-it/" target="_blank" rel="noopener"><b>XDA</b>“Microsoft is killing off To Do, and some people don't like what's replacing it”</a><a class="nwx" href="https://windowsreport.com/?p=1516406" target="_blank" rel="noopener"><b>Windows Report</b>“Microsoft Is Shutting Down To Do in 2027, Leaving Users Scrambling for Alternatives”</a><a class="nwx" href="https://digitaltrends.com/computing/microsoft-is-shutting-down-to-do-with-no-free-replacement-for-personal-users" target="_blank" rel="noopener"><b>Digital Trends</b>“Microsoft is shutting down To Do with no free replacement for personal users”</a><span aria-hidden="true" class="dup"><a class="nwx" href="https://support.microsoft.com/en-us/planner/to-do-to-planner" target="_blank" rel="noopener"><b>Microsoft Support</b>“Microsoft To Do is retiring.”</a><a class="nwx" href="https://thenextweb.com/news/microsoft-to-do-retiring-planner-personal-accounts-wunderlist" target="_blank" rel="noopener"><b>The Next Web</b>“Microsoft is retiring To Do, and personal users get no replacement”</a><a class="nwx" href="https://neowin.net/news/microsoft-is-killing-off-to-do-in-2027-leaving-personal-users-without-a-replacement" target="_blank" rel="noopener"><b>Neowin</b>“Microsoft is killing off To Do in 2027, leaving personal users without a replacement”</a><a class="nwx" href="https://www.xda-developers.com/microsoft-is-killing-off-to-do-and-some-people-dont-like-whats-replacing-it/" target="_blank" rel="noopener"><b>XDA</b>“Microsoft is killing off To Do, and some people don't like what's replacing it”</a><a class="nwx" href="https://windowsreport.com/?p=1516406" target="_blank" rel="noopener"><b>Windows Report</b>“Microsoft Is Shutting Down To Do in 2027, Leaving Users Scrambling for Alternatives”</a><a class="nwx" href="https://digitaltrends.com/computing/microsoft-is-shutting-down-to-do-with-no-free-replacement-for-personal-users" target="_blank" rel="noopener"><b>Digital Trends</b>“Microsoft is shutting down To Do with no free replacement for personal users”</a></span></div></div></div>
+        <div class="clock" aria-label="Time left until Microsoft To Do stops working on June 30, 2027">
+          <div class="cd" id="cd"><div><b id="cdD">--</b><small>days</small></div><div><b id="cdH">--</b><small>hrs</small></div><div><b id="cdM">--</b><small>min</small></div><div><b id="cdS">--</b><small>sec</small></div></div>
+          <span class="cdl">until <span class="md">To Do</span> <b>stops working</b> on June 30, 2027</span>
+        </div>
+        <p class="lead">Picture July 1, 2027. <span class="md">To Do</span> is gone, but your lists aren't. They're in DoLight, looking just like home. You sign in once, everything moves over, and it all stays free. <b class="pl">Plus the upgrades you've wanted for years.</b></p>
+        <div class="cta">
+          <a class="btn" id="joinTop" href="#join">Reserve my founding spot</a>
+          <small>Free to join · Pay nothing today · Opens a short sign-up form</small>
+        </div>
+        <div class="meter" aria-live="polite">
+          <div class="mrow"><b><span class="left">1,000</span> of 1,000 founding spots left</b><span class="upd">Updated daily</span></div>
+          <div class="bar"><i class="fill"></i></div>
+          <p class="when">Founding members get in early 2027, months before <span class="md">To Do</span> closes on June 30.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.stage{background:var(--night);padding-top:0}
+.scene{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:stretch}
+.stitle{font-size:clamp(26px,3.4vw,38px);color:#fff;margin:0 0 6px}
+.ssub{color:#cfd3dd;margin:0 0 20px;font-size:17px}
+.wall{position:relative;border-radius:18px;background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+ radial-gradient(120% 90% at 30% 20%,#3d4252,#22262f 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:30px 0;overflow:hidden;transition:background .6s}
+.on .wall{background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+ radial-gradient(120% 90% at 50% 30%,#8a7238,#3a3329 60%,#26231f)}
+.plate{position:relative;z-index:1;width:156px;height:250px;border-radius:12px;
+ background:linear-gradient(155deg,#fffefa 0%,#f6f2e7 38%,#e9e3d3 75%,#ddd5c1 100%);
+ box-shadow:inset 0 0 0 1px #ffffffd0,inset 2px 2px 1px #fff,inset -3px -4px 5px #c4bba5,
+ 0 0 0 1px #b9b09b,1px 2px 0 #a39a85,3px 6px 2px -1px #0000003d,12px 26px 30px -4px #000000a6;
+ display:grid;place-items:center;transition:box-shadow .6s}
+.on .plate{box-shadow:inset 0 0 0 1px #ffffffd0,inset 2px 2px 1px #fff,inset -3px -4px 5px #c4bba5,0 0 0 1px #b9b09b,1px 2px 0 #a39a85,3px 6px 2px -1px #0000003d,10px 30px 26px -6px #00000080,0 0 60px -10px #ffd56a99}
+.plate::before{content:"";position:absolute;inset:7px;border-radius:8px;box-shadow:inset 1px 1px 1px #00000014,inset -1px -1px 0 #ffffffe6,0 0 0 1px #00000008;pointer-events:none}
+.plate::after{content:"";position:absolute;left:50%;top:50%;width:70px;height:104px;margin:-52px 0 0 -35px;border-radius:30px;pointer-events:none;box-shadow:0 0 0 0 #ffc83d00}
+.screw{position:absolute;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ffffff,#e4e2dc 30%,#a9a598 70%,#7a766b);box-shadow:0 0 0 1px #00000026,0 1px 1px #00000059,inset 0 -1px 1px #0000004d,inset 0 1px 0 #fff}
+.screw::after{content:"";position:absolute;left:1.5px;right:1.5px;top:6px;height:2px;border-radius:1px;background:linear-gradient(#4f4b43,#77736a);box-shadow:0 1px 0 #ffffffb3;transform:rotate(-28deg)}
+.screw.t{top:22px}.screw.b{bottom:22px}.screw.b::after{transform:rotate(62deg)}
+.toggle{position:relative;width:28px;height:62px;border-radius:4px;border:0;padding:0;cursor:pointer;
+ background:linear-gradient(#5b5547,#8f8673 45%,#b8af9a);box-shadow:inset 0 4px 7px #000000b3,inset 0 -1px 1px #ffffff80,0 1px 0 #fff,0 -1px 0 #0000001f;perspective:160px;-webkit-tap-highlight-color:transparent}
+.toggle::before{content:"";position:absolute;inset:-14px -22px;}
+.toggle:focus-visible{outline:3px solid var(--lamp);outline-offset:8px}
+.knob{position:absolute;left:4px;right:4px;height:44px;border-radius:6px 6px 10px 10px;top:29px;transform-origin:50% 2px;transform:rotateX(-40deg);
+ background:linear-gradient(180deg,#fffef9 0%,#f6f2e6 25%,#e4dcc8 70%,#c9bfa6 100%);
+ box-shadow:inset 0 1px 0 #fff,inset 1px 0 0 #ffffffb3,inset -1px 0 0 #00000014,inset 0 -4px 4px #0000002e,0 12px 9px -4px #00000070;
+ transition:transform .22s cubic-bezier(.5,1.9,.5,1),top .22s,box-shadow .22s,background .22s}
+.knob::after{content:"OFF";position:absolute;left:0;right:0;bottom:6px;text-align:center;font:700 7px/1 Inter,sans-serif;letter-spacing:.06em;color:#b3aa93;text-shadow:0 1px 0 #fff}
+.toggle[aria-pressed=true] .knob{top:-11px;transform-origin:50% 42px;transform:rotateX(40deg);
+ background:linear-gradient(0deg,#fffef9 0%,#f6f2e6 25%,#e4dcc8 70%,#c9bfa6 100%);
+ box-shadow:inset 0 -1px 0 #fff,inset 1px 0 0 #ffffffb3,inset 0 4px 4px #0000002e,0 -3px 7px -3px #00000052,0 8px 12px -5px #00000052}
+.toggle[aria-pressed=true] .knob::after{content:"ON";bottom:auto;top:6px;color:#b3aa93}
+.cap{font:600 15px Inter,sans-serif;color:#eef0f5;text-align:center;position:relative;z-index:1}
+.glow{position:absolute;inset:0;background:radial-gradient(closest-side at 50% 30%,#ffd56a70,transparent);opacity:0;transition:opacity .6s;pointer-events:none}
+.on .glow{opacity:1}
+/* "Tap me" hint: the lever nudges and the room light flickers on and off until someone taps */
+.hinting .knob{animation:nudge 1.8s ease-in-out infinite}
+.hinting .glow{animation:flick 1.8s ease-in-out infinite}
+.hinting .plate::after{animation:ring 1.8s ease-out infinite}
+.hinting .cap{background:var(--lamp);color:#1a1405;padding:9px 18px;border-radius:999px;font-weight:700;font-size:16px;cursor:pointer;animation:capglow 1.6s ease-in-out infinite}
+.hinting .cap::before{content:"▲ ";font-size:12px}
+@keyframes capglow{0%,100%{box-shadow:0 0 0 0 #ffc83d00,0 0 14px #ffc83d66;transform:scale(1)}50%{box-shadow:0 0 0 8px #ffc83d26,0 0 28px #ffc83dcc;transform:scale(1.06)}}
+@keyframes nudge{0%,55%,100%{transform:rotateX(-40deg)}25%{transform:rotateX(-8deg)}}
+@keyframes flick{0%,55%,100%{opacity:0}22%,30%{opacity:.75}}
+@keyframes ring{0%{box-shadow:0 0 0 0 #ffc83d99}70%,100%{box-shadow:0 0 0 22px #ffc83d00}}
+@keyframes capb{0%,55%,100%{color:#eef0f5}25%{color:var(--lamp)}}
+.app{background:var(--paper);color:var(--ink);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) minmax(0,250px);min-height:380px;box-shadow:0 24px 50px #0007;transition:filter .5s;font-size:15px}
+.app{position:relative}
+.app>*{transition:filter .6s}
+.off .app>:not(.doom):not(.appbar){filter:brightness(.25) saturate(.2) blur(1.5px)}
+.doom{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;background:#0c0e14cc;transition:opacity .7s ease;pointer-events:none}
+.on .doom{opacity:0}
+.dbox{max-width:350px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;background:#1b1f2a;border:1px solid #ffffff1a;border-radius:16px;padding:22px 20px;box-shadow:0 18px 40px #0008}
+.dicon{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:#ffffff0f}
+.dbox h4{margin:0;font:600 clamp(19px,2.2vw,23px)/1.2 Outfit,sans-serif;color:#fff}
+.dbox .dt{margin:0;color:#a9aebb;font-size:14px}
+.dlist{list-style:none;margin:4px 0 0;padding:0;width:100%;display:grid;gap:6px}
+.dlist li{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:8px;background:#ffffff08;border:1px solid #ffffff14;color:#cfd3dd;font-size:14px}
+.dlist li span{color:#8b90a0;font-size:12px;white-space:nowrap}
+.dbox .dq{margin:4px 0 0;color:var(--lamp);font-size:14px;font-weight:600}
+.side{background:light-dark(#f7f7f8,#1a1e29);padding:14px 8px;border-right:1px solid var(--line)}
+.me{display:flex;gap:10px;align-items:center;padding:4px 10px 12px}
+.me b{width:36px;height:36px;border-radius:50%;background:#3d6fd6;display:grid;place-items:center;color:#fff;font-size:14px;flex:none}
+.me span{display:block;font-weight:600;line-height:1.2}.me small{display:block;color:var(--soft);font-size:12px}
+.search{margin:0 8px 10px;padding:7px 10px;border-radius:6px;background:var(--paper);border:1px solid var(--line);color:var(--soft);font-size:13px}
+.lists{list-style:none;margin:0;padding:0}
+.lists li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px}
+.lists li .ic{width:18px;text-align:center;flex:none;color:var(--soft)}
+.lists li .n{margin-left:auto;color:var(--soft);font-size:13px;white-space:nowrap}
+.lists li.cur{background:light-dark(#e8eefb,#24304a);font-weight:600}
+.lists li.cur .ic{color:#3d6fd6}
+.lists hr{border:0;border-top:1px solid var(--line);margin:8px 10px}
+.lists .new{color:#3d6fd6}
+.main{display:flex;flex-direction:column;background:linear-gradient(160deg,light-dark(#eef3fd,#1d2536),light-dark(#f9fbff,#171c28) 55%)}
+.mhead{padding:22px clamp(16px,2.5vw,28px) 10px}
+.mhead h3{font-size:28px;margin:0 0 2px}
+.date{color:var(--soft);font-size:14px}
+.add{margin:6px clamp(16px,2.5vw,28px) 10px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:6px;background:var(--paper);box-shadow:0 1px 2px #0000001f;color:#3d6fd6}
+.add b{font-size:22px;line-height:1;font-weight:400}
+.tasks{list-style:none;margin:0;padding:0 clamp(16px,2.5vw,28px);display:grid;gap:3px}
+.tasks li{display:flex;align-items:center;gap:14px;padding:11px 14px;border-radius:6px;background:var(--paper);box-shadow:0 1px 2px #0000001a;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.on .tasks li{opacity:1;transform:none}
+.tasks .c{width:19px;height:19px;border-radius:50%;border:1.5px solid #3d6fd6;flex:none}
+.tasks .t{flex:1}
+.tasks .t small{display:block;color:var(--soft);font-size:12.5px}
+.tasks .s{color:#3d6fd6;font-size:17px;width:18px;text-align:center}
+.tasks .s.off{color:var(--soft)}
+.done{margin:10px clamp(16px,2.5vw,28px) 0;color:var(--soft);font-size:14px;font-weight:600}
+.mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.bulb{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;color:#3d6fd6;background:light-dark(#fff,#222b3d);box-shadow:0 1px 2px #0000001a;font-size:16px;flex:none}
+.grp{display:flex;align-items:center;gap:10px;padding:8px 10px;font-weight:600;color:var(--soft);font-size:13px}
+.lists li.in{padding-left:24px}
+.tasks li.sel{outline:2px solid #3d6fd6;outline-offset:-2px}
+.det{border-left:1px solid var(--line);background:light-dark(#f7f7f8,#1a1e29);padding:16px 14px;display:flex;flex-direction:column;gap:8px;font-size:14px;opacity:0;transition:opacity .4s .5s}
+.on .det{opacity:1}
+.det .card{background:var(--paper);border-radius:6px;padding:10px 12px;box-shadow:0 1px 2px #0000001a}
+.det .ttl{font-weight:600;font-size:15px;display:flex;gap:10px;align-items:center}
+.det .stp{display:flex;gap:10px;align-items:center;padding:4px 0;color:var(--ink)}
+.det .stp i{width:15px;height:15px;border-radius:50%;border:1.5px solid #3d6fd6;flex:none}
+.det .stp.dn{color:var(--soft);text-decoration:line-through}
+.det .stp.dn i{background:#3d6fd6}
+.det .nx{color:#3d6fd6;padding:4px 0}
+.det .row{display:flex;gap:10px;align-items:center;color:var(--soft)}
+.det .row.on2{color:#3d6fd6}
+.det .note{color:var(--soft);min-height:44px}
+@media(max-width:1100px){.app{grid-template-columns:minmax(0,220px) minmax(0,1fr)}.det{display:none}}
+.moved{margin:12px clamp(16px,2.5vw,28px) 18px;font-size:14px;color:var(--ok);font-weight:600;opacity:0;transition:opacity .4s .9s}
+.on .moved{opacity:1}
+.hint{color:#a9aebb;font-size:15px;margin:0}
+.midcta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:18px}
+.sample{color:#8b90a0;font-size:13px;margin-top:6px}
+.app{grid-template-rows:auto 1fr}
+.appbar{grid-column:1/-1;position:relative;z-index:4;padding:10px 16px;font-size:14px;font-weight:600;border-bottom:1px solid var(--line);transition:background .6s,color .6s}
+.off .appbar{background:#1b1f2a;color:#cfd3dd}
+.on .appbar{background:light-dark(#fff6dc,#2a2516);color:light-dark(#6b4e00,#ffe08a)}
+.on .ab-off,.off .ab-on{display:none}
+.legend{list-style:none;margin:0;padding:0 10px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;position:relative;z-index:1}
+.legend li{font-size:12px;color:#a9aebb;background:#ffffff0d;border:1px solid #ffffff1f;border-radius:999px;padding:4px 10px;transition:all .4s}
+.legend b{font-weight:700;margin-right:2px}
+.off .legend .lo,.on .legend .ln{color:#fff;border-color:#ffffff59;background:#ffffff1a}
+.on .legend .ln{border-color:var(--lamp);color:var(--lamp);background:#ffc83d1f}
+@media(max-width:760px){
+ .scene{grid-template-columns:1fr;gap:0;border-radius:16px;overflow:hidden;box-shadow:0 24px 50px #0007}
+ .wall{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px 16px;padding:14px 12px;border-radius:0}
+ .plate{zoom:.52}
+ .wall .cap{font-size:15px}
+ .hinting .cap::before{content:"◀ "}
+ .legend{width:100%;justify-content:center}
+ .app{grid-template-columns:1fr;border-radius:0;min-height:0;box-shadow:none}
+ .side{display:none}
+ .mhead{padding-top:14px}.mhead h3{font-size:24px}
+ .tasks li:nth-child(n+4){display:none}
+ .doom{padding:12px}.dbox{padding:16px 14px;gap:8px}.dlist li{padding:7px 10px}
+}
+</style>
+<section class="band stage" aria-label="How the switch works">
+  <div class="wrap">
+    <h2 class="stitle">Switching is as easy as flipping a switch.</h2>
+    <p class="ssub">Tap it and watch your <span class="md">To Do</span> lists move into DoLight, looking just like home.</p>
+    <div class="scene off hinting" id="scene">
+      <div class="wall">
+        <div class="glow"></div>
+        <div class="plate">
+          <span class="screw t"></span>
+          <button class="toggle" id="flip" aria-pressed="false" aria-label="Flip the switch to see your lists move over"><span class="knob"></span></button>
+          <span class="screw b"></span>
+        </div>
+        <span class="cap" id="cap">Tap the switch</span>
+        <ul class="legend"><li class="lo"><b>OFF</b> <span class="md">To Do</span> today</li><li class="ln"><b>ON</b> DoLight</li></ul>
+      </div>
+      <div class="app" aria-hidden="true">
+        <div class="appbar"><span class="ab-off">⏳ Your <span class="md">To Do</span> lists today · app retiring June 30, 2027</span><span class="ab-on">💡 Now in DoLight · all 52 tasks moved, nothing lost</span></div>
+        <div class="doom">
+          <div class="dbox">
+            <div class="dicon">⏳</div>
+            <h4><span class="md">To Do</span> is retiring. Where will your lists go?</h4>
+            <p class="dt">The apps stop working on June 30, 2027.</p>
+            <ul class="dlist">
+              <li>Groceries<span>no new home yet</span></li>
+              <li>Work<span>no new home yet</span></li>
+              <li>House projects<span>no new home yet</span></li>
+            </ul>
+            <p class="dq">Flip the switch to give them one.</p>
+          </div>
+        </div>
+        <aside class="side">
+          <div class="me"><b>JR</b><div><span>Jamie Reyes</span><small>jamie@example.com</small></div></div>
+          <div class="search">Search</div>
+          <ul class="lists">
+            <li class="cur"><span class="ic">☀</span>My Day<span class="n">4</span></li>
+            <li><span class="ic">☆</span>Important<span class="n">3</span></li>
+            <li><span class="ic">▦</span>Planned<span class="n">9</span></li>
+            <li><span class="ic">⌂</span>Tasks<span class="n">6</span></li>
+            <hr>
+            <li><span class="ic">≡</span>Work<span class="n">18</span></li>
+            <li class="grp">▾ Home</li>
+            <li class="in"><span class="ic">≡</span>Groceries<span class="n">12</span></li>
+            <li class="in"><span class="ic">≡</span>House projects<span class="n">7</span></li>
+            <li class="new"><span class="ic">+</span>New list</li>
+          </ul>
+        </aside>
+        <div class="main">
+          <div class="mhead"><div><h3>My Day</h3><div class="date" id="today"></div></div><span class="bulb" title="Suggestions">💡</span></div>
+          <div class="add"><b>+</b>Add a task</div>
+          <ul class="tasks">
+            <li class="sel" style="transition-delay:.05s"><span class="c"></span><span class="t">Renew car registration<small>Tasks · Due Fri · 2 of 3</small></span><span class="s">★</span></li>
+            <li style="transition-delay:.15s"><span class="c"></span><span class="t">Call the dentist<small>Reminder 9:00 AM</small></span><span class="s off">☆</span></li>
+            <li style="transition-delay:.25s"><span class="c"></span><span class="t">Pick up dry cleaning<small>Groceries · Repeats weekly</small></span><span class="s off">☆</span></li>
+            <li style="transition-delay:.35s"><span class="c"></span><span class="t">Send invoice to Dana<small>Work · Note</small></span><span class="s">★</span></li>
+          </ul>
+          <div class="done">› Completed 3</div>
+          <div class="moved">✓ All 52 tasks in 7 lists moved over. Nothing left behind.</div>
+        </div>
+        <aside class="det">
+          <div class="card">
+            <div class="ttl"><span class="c" style="width:18px;height:18px;border-radius:50%;border:1.5px solid #3d6fd6;display:inline-block;flex:none"></span>Renew car registration<span style="margin-left:auto;color:#3d6fd6">★</span></div>
+            <div class="stp dn"><i></i>Find renewal notice</div>
+            <div class="stp dn"><i></i>Get emissions test</div>
+            <div class="stp"><i></i>Pay online</div>
+            <div class="nx">+ Next step</div>
+          </div>
+          <div class="card row on2">☀ Added to My Day</div>
+          <div class="card"><div class="row">🔔 Remind me</div><div class="row on2" style="margin-top:8px">▦ Due Fri, Dec 11</div><div class="row" style="margin-top:8px">↻ Repeat</div></div>
+          <div class="card row">📎 Add file</div>
+          <div class="card note">Plate 7XK-201. Bring insurance card.</div>
+        </aside>
+      </div>
+    </div>
+    <div class="midcta"><p class="hint">Flip the switch. That's how switching to DoLight is meant to feel.</p><a class="btn" id="joinMid" href="#join">Reserve my founding spot</a></div>
+    <p class="sample">Sample lists shown. DoLight is in development; this is a preview of the plan.</p>
+  </div>
+</section>
+
+<section class="band why" aria-label="Why switch now">
+  <div class="wrap">
+    <h2 class="stitle2">This is really happening.</h2>
+    <div class="whygrid">
+      <aside class="proof" aria-label="Confirmed by Microsoft">
+        <span class="ptag"><i></i>Confirmed by Microsoft</span>
+        <blockquote>“Microsoft To Do apps will retire on June 30, 2027.”<cite>Microsoft Support · <a href="https://support.microsoft.com/en-us/planner/to-do-to-planner" target="_blank" rel="noopener">read the official notice</a></cite></blockquote>
+        <ul>
+          <li>Includes personal accounts, even paid Microsoft 365 Personal and Family</li>
+          <li>No Microsoft replacement for personal accounts</li>
+          <li>Your lists won't move anywhere on their own</li>
+        </ul>
+        <p class="yes"><b>Microsoft's advice:</b> pick another task app. We built the one that feels like home.</p>
+      </aside>
+    <div class="voices">
+      <h2>What <span class="md">To Do</span> users are saying right now about the shutdown</h2>
+      <ul class="vq">
+        <li><q>Do you actually hate your users?</q><small>Comment on Microsoft's own blog · <a href="https://www.windowslatest.com/2026/11/22/do-you-actually-hate-your-users-people-are-fed-up-as-microsoft-keeps-killing-apps-they-love-from-mail-to-to-do-and-yours-could-be-next/" target="_blank" rel="noopener">source</a></small></li>
+        <li><q>Microsoft, not everything revolves around an enterprise organization.</q><small>To Do user · <a href="https://www.windowslatest.com/2026/11/22/do-you-actually-hate-your-users-people-are-fed-up-as-microsoft-keeps-killing-apps-they-love-from-mail-to-to-do-and-yours-could-be-next/" target="_blank" rel="noopener">source</a></small></li>
+        <li><q>Very disappointed now</q><small>Post on X · <a href="https://www.geekwire.com/2026/microsoft-to-do-users-make-a-big-to-do-over-popular-task-apps-retirement/" target="_blank" rel="noopener">source</a></small></li>
+        <li><q>What a mess</q><small>Comment on Microsoft's own blog · <a href="https://www.windowslatest.com/2026/11/22/do-you-actually-hate-your-users-people-are-fed-up-as-microsoft-keeps-killing-apps-they-love-from-mail-to-to-do-and-yours-could-be-next/" target="_blank" rel="noopener">source</a></small></li>
+      </ul>
+      <div class="answer"><b>So choose DoLight.</b><span>Same look. Same lists. Everything you had stays free. Plus the upgrades you asked for.</span></div>
+      <p class="vnote">Quotes are from public comments reported in the news. These people are not connected to DoLight.</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq h2,.sec h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:10px}
+.sec .sub{color:var(--soft);margin:0 0 24px;max-width:62ch}
+.taps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;margin:0 0 28px;padding:0}
+.taps li{display:flex;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:600}
+.taps .num{width:32px;height:32px;border-radius:50%;background:var(--lamp);color:#1a1405;display:grid;place-items:center;font:700 16px Outfit,sans-serif;flex:none}
+.taps small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.freegrid{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.freegrid li{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+.freegrid li::before{content:"✓ ";color:var(--ok);font-weight:700}
+.freegrid li.soon{color:var(--soft)}
+.freegrid li.soon::before{content:"… ";color:var(--soft)}
+.fnote{color:var(--soft);font-size:14px;margin:12px 0 0}
+@media(max-width:760px){.taps{grid-template-columns:1fr}}
+</style>
+<section class="band sec free">
+  <div class="wrap">
+    <h2>Switching takes 3 taps. Everything you have now stays free.</h2>
+    <p class="sub">Same layout, same lists, same habits, on iPhone and on the web for Windows, Mac and Android. Your <span class="md">To Do</span> lists stay untouched while you try it.</p>
+    <ol class="taps">
+      <li><span class="num">1</span><span>Sign in with Microsoft<small>We never see your password</small></span></li>
+      <li><span class="num">2</span><span>Tap Allow<small>We copy your lists, nothing is deleted</small></span></li>
+      <li><span class="num">3</span><span>You're home<small>Every list, task and step, in place</small></span></li>
+    </ol>
+    <ul class="freegrid">
+      <li>My Day</li><li>Important</li><li>Planned</li><li>Lists and list groups</li><li>Steps</li><li>Due dates</li><li>Reminders</li><li>Repeats</li><li>Notes</li><li>Completed</li><li>Sync across devices</li><li>Dark mode</li><li class="soon">Shared lists</li><li class="soon">Files</li>
+    </ul>
+    <p class="fnote">✓ free at launch · … free, shortly after launch. No trial, no time limit.</p>
+  </div>
+</section>
+
+<style>
+.plus{background:var(--night);color:#eef0f5;position:relative;overflow:hidden}
+.plus::before{content:"";position:absolute;width:720px;height:720px;right:-220px;top:-300px;background:radial-gradient(closest-side,#ffc83d33,transparent);pointer-events:none}
+.plus .wrap{position:relative}
+.plus .tagp{display:inline-block;background:var(--lamp);color:#1a1405;font-weight:600;font-size:14px;border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.plus h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:12px;max-width:18ch}
+.plus .sub{color:#cfd3dd;margin:0 0 28px;max-width:60ch;font-size:18px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.pcard{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.pcard.wide{grid-column:1/-1}
+.pcard h3{font-size:24px;color:#fff}
+.pcard p{margin:0;color:#cfd3dd}
+.pcard .said{margin:auto 0 0;font-size:14px;color:#a9aebb}
+.pcard .said q{color:#eef0f5;font-style:italic;margin-right:6px}
+.pcard .said q::before{content:"\201C";color:var(--lamp)}.pcard .said q::after{content:"\201D";color:var(--lamp)}
+.pcard .said::before{content:"Asked for: ";color:var(--lamp);font-weight:600;font-style:normal}
+.mock{background:var(--paper);color:var(--ink);border-radius:12px;padding:14px;font-size:14px;box-shadow:0 14px 30px #0006}
+.cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.cal .d{font-size:12px;color:var(--soft);text-align:center;font-weight:600}
+.cal .col{display:flex;flex-direction:column;gap:6px;min-height:110px;border-radius:8px;background:light-dark(#f4f6fb,#20263a);padding:6px}
+.ev{border-radius:6px;padding:5px 6px;font-size:12px;line-height:1.25;background:light-dark(#e6ecfb,#2a3553);color:light-dark(#2b4aa8,#c9d6ff)}
+.tk{border-radius:6px;padding:5px 6px;font-size:12px;line-height:1.25;background:light-dark(#fff3cf,#3a3420);color:light-dark(#6b4e00,#ffe08a);border-left:3px solid var(--lamp)}
+.row2{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.row2:last-child{border-bottom:0}
+.pill{font-size:12px;border-radius:999px;padding:3px 9px;background:light-dark(#e6ecfb,#2a3553);color:light-dark(#2b4aa8,#c9d6ff);white-space:nowrap}
+.pill.red{background:#ffe1e1;color:#b42318}
+.bdg{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:#e5484d;color:#fff;font-size:12px;font-weight:700;padding:0 6px}
+.chipsx{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chipx{font-size:12px;border-radius:999px;padding:4px 10px;border:1px solid var(--line)}
+.chipx.on{background:#3d6fd6;border-color:#3d6fd6;color:#fff}
+.price2{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;color:#cfd3dd}
+.price2 b{font:700 28px Outfit,sans-serif;color:#fff;white-space:nowrap}
+.price2 small{font-size:13px;color:#a9aebb}
+.qnote{font-size:13px;color:#a9aebb;margin:14px 0 0}
+@media(max-width:760px){.pgrid{grid-template-columns:1fr}.cal{grid-template-columns:repeat(3,minmax(0,1fr))}.cal .hide{display:none}}
+</style>
+<section class="band plus" id="plus">
+  <div class="wrap">
+    <span class="tagp">New in DoLight Plus</span>
+    <h2>The upgrades <span class="md">To Do</span> users asked for, and never got.</h2>
+    <p class="sub">For years people asked Microsoft for these in reviews and on its own feedback forum. We're building them. This is what Plus is for, and it's the only thing we charge for.</p>
+    <ul class="pgrid">
+      <li class="pcard wide">
+        <h3>See your tasks on your calendar</h3>
+        <p>Your Google or Apple calendar and your tasks, side by side. Drag a task onto a free slot to plan your day.</p>
+        <div class="mock" aria-hidden="true">
+          <div class="cal">
+            <div class="d">Mon</div><div class="d">Tue</div><div class="d">Wed</div><div class="d hide">Thu</div><div class="d hide">Fri</div>
+            <div class="col"><span class="ev">9:00 Team call</span><span class="tk">Send invoice to Dana</span></div>
+            <div class="col"><span class="tk">Call the dentist</span><span class="ev">1:00 Lunch with Sam</span></div>
+            <div class="col"><span class="ev">8:30 School drop-off</span><span class="tk">Renew car registration</span></div>
+            <div class="col hide"><span class="ev">6:00 Soccer</span></div>
+            <div class="col hide"><span class="tk">Pick up dry cleaning</span></div>
+          </div>
+        </div>
+        <p class="said"><q>Only wish it had calendar features</q> App Store review</p>
+      </li>
+      <li class="pcard">
+        <h3>Due dates on every step</h3>
+        <p>Big task, small deadlines. Each step gets its own date.</p>
+        <div class="mock" aria-hidden="true">
+          <div class="row2"><span>Find renewal notice</span><span class="pill">Mon</span></div>
+          <div class="row2"><span>Get emissions test</span><span class="pill">Wed</span></div>
+          <div class="row2"><span>Pay online</span><span class="pill">Fri</span></div>
+        </div>
+        <p class="said"><q>you can't add due dates for sub-tasks</q> App Store review</p>
+      </li>
+      <li class="pcard">
+        <h3>As many reminders as you need</h3>
+        <p>A week before, a day before, and the morning of. Never just one.</p>
+        <div class="mock" aria-hidden="true">
+          <div class="row2"><span>🔔 1 week before</span><span class="pill">Dec 4</span></div>
+          <div class="row2"><span>🔔 1 day before</span><span class="pill">Dec 10</span></div>
+          <div class="row2"><span>🔔 Morning of</span><span class="pill">9:00 AM</span></div>
+        </div>
+        <p class="said"><q>I do wish I could set multiple reminders for the same task</q> App Store review</p>
+      </li>
+      <li class="pcard">
+        <h3>Overdue badges</h3>
+        <p>A red count on each list, so nothing quietly slips past.</p>
+        <div class="mock" aria-hidden="true">
+          <div class="row2"><span>≡ Work</span><span class="bdg">3</span></div>
+          <div class="row2"><span>≡ House projects</span><span class="bdg">1</span></div>
+          <div class="row2"><span>Renew car registration</span><span class="pill red">2 days late</span></div>
+        </div>
+        <p class="said"><q>There are no notification bubbles that appear when a task is overdue</q> App Store review</p>
+      </li>
+      <li class="pcard">
+        <h3>Group and filter everything</h3>
+        <p>See tasks from every list at once, by due date, list or star.</p>
+        <div class="mock" aria-hidden="true">
+          <div class="chipsx"><span class="chipx on">Due this week</span><span class="chipx">Home</span><span class="chipx">★ Important</span></div>
+          <div class="row2"><span>Call the dentist</span><span class="pill">Tue</span></div>
+          <div class="row2"><span>Pay online</span><span class="pill">Fri</span></div>
+        </div>
+        <p class="said"><q>Group by feature on all Tabs/lists of Todo App</q> Microsoft feedback forum</p>
+      </li>
+    </ul>
+    <div class="price2"><span>DoLight Plus</span><b>$2.99 a month</b><span>or $24.99 a year</span><small>Plus features arrive with or shortly after launch.</small></div>
+    <p class="qnote">Quotes are from public App Store reviews and Microsoft's own feedback forum. The people quoted are not connected to DoLight and have not endorsed it.</p>
+  </div>
+</section>
+
+<style>
+.found2{background:light-dark(#fff6dc,#1a1c22)}
+.fbox{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.found2 h2{font-size:clamp(30px,4vw,44px)}
+.found2 .big{font:700 clamp(48px,7vw,72px)/1 Outfit,sans-serif;letter-spacing:-.03em;margin:14px 0 6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.found2 .big small{font:500 18px Inter,sans-serif;color:var(--soft);letter-spacing:0}
+.found2 ul{margin:14px 0 0;padding-left:20px;color:var(--soft)}
+.found2 li{margin:4px 0}
+.fcard{background:var(--night);color:#eef0f5;border-radius:20px;padding:26px;border:2px solid var(--lamp);box-shadow:0 0 0 6px #ffc83d26;display:flex;flex-direction:column;gap:14px}
+.fcard .mrow b{color:#fff}
+.fcard .btn{width:100%}
+.fcard small{color:#a9aebb;font-size:13px;text-align:center}
+@media(max-width:760px){.fbox{grid-template-columns:1fr}}
+</style>
+<section class="band found2" id="founding">
+  <div class="wrap fbox">
+    <div>
+      <h2>Founding members get every Plus upgrade for one small payment.</h2>
+      <div class="big">$39 <small>once, instead of $24.99 every year</small></div>
+      <ul>
+        <li>Every Plus feature, for as long as DoLight runs</li>
+        <li>Pays for itself in about 19 months, saves about $36 over 3 years</li>
+        <li>First in line to move, early 2027</li>
+        <li>Pay nothing today. Charged only when DoLight launches</li>
+      </ul>
+    </div>
+    <div class="fcard">
+      <div class="mrow"><b><span class="left">1,000</span> of 1,000 founding spots left</b><span class="upd">Updated daily</span></div>
+      <div class="bar"><i class="fill"></i></div>
+      <a class="btn" id="joinFound" href="#join">Reserve my founding spot</a>
+      <small>Free to join · No obligation · Opens a short sign-up form</small>
+    </div>
+  </div>
+</section>
+
+<style>
+.refer{background:var(--night);color:#eef0f5}
+.rbox{border:1px solid #ffffff24;border-radius:22px;padding:clamp(20px,3vw,36px);background:radial-gradient(120% 140% at 0% 0%,#ffc83d1f,transparent 60%),#ffffff08;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center}
+.refer .tag{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--lamp);margin-bottom:10px}
+.refer h2{font-size:clamp(28px,3.6vw,40px);color:#fff}
+.refer p{color:#cfd3dd;margin:12px 0 0;max-width:48ch}
+.tiers{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.tiers li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:#ffffff0d;border:1px solid #ffffff1f;border-radius:14px;padding:14px 16px}
+.tiers .ppl{display:flex}
+.tiers .ppl i{width:26px;height:26px;border-radius:50%;background:var(--lamp);border:2px solid var(--night);margin-left:-8px;box-shadow:0 0 12px #ffc83d55}
+.tiers .ppl i:first-child{margin-left:0}
+.tiers b{display:block;font:600 17px Outfit,sans-serif;color:#fff}
+.tiers span{color:#cfd3dd;font-size:15px}
+.tiers li.top3{border-color:var(--lamp);background:#ffc83d14}
+.rhow{font-size:14px;color:#a9aebb;margin:14px 0 0}
+.racts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn2{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:999px;background:transparent;color:#fff;border:2px solid #ffffff59;font:600 16px Inter,sans-serif;cursor:pointer}
+.btn2:hover{border-color:#fff}.btn2:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+@media(max-width:860px){.rbox{grid-template-columns:1fr}}
+</style>
+<section class="band refer" id="invite">
+  <div class="wrap rbox">
+    <div>
+      <span class="tag">Bring a friend</span>
+      <h2>Know someone who uses <span class="md">To Do</span>? Bring them along and get Plus free.</h2>
+      <p>Every friend you invite is one less person scrambling before June 30, and one step closer to your reward.</p>
+      <div class="racts">
+        <button class="btn" id="shareBtn" type="button">Share DoLight</button>
+        <button class="btn2" id="copyBtn" type="button">Copy link</button>
+      </div>
+      <p class="rhow" id="rmsg">Join first, then share. Your friends type your email in "Who invited you?" on the sign-up form, and we count it for you.</p>
+    </div>
+    <ul class="tiers">
+      <li><span class="ppl"><i></i></span><div><b>1 friend joins: move first</b><span>You're in the very first group to get DoLight.</span></div></li>
+      <li class="top3"><span class="ppl"><i></i><i></i><i></i></span><div><b>3 friends join: Plus is free</b><span>Every founding Plus upgrade for $0 instead of $39. First 100 people only.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.pledge{background:var(--bg)}
+.pledge h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:16px}
+.pledge ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pledge li{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.pledge li b{display:block;font-size:17px}
+.pledge li span{color:var(--soft)}
+@media(max-width:760px){.pledge ul{grid-template-columns:1fr}}
+</style>
+<section class="band pledge">
+  <div class="wrap">
+    <h2>Our promise: you won't be stranded again.</h2>
+    <ul>
+      <li><b>Your data is always yours</b><span>One tap exports every list, any time, in a format other apps can read.</span></li>
+      <li><b>No surprise shutdowns</b><span>If DoLight ever closes, you get at least 6 months' notice and a full export.</span></li>
+      <li><b>Free stays free</b><span>Everything <span class="md">To Do</span> gave you stays free for as long as DoLight runs.</span></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{font-weight:600;font-size:18px;cursor:pointer;list-style-position:outside}
+.faq summary:focus-visible{outline:2px solid var(--lampdeep);outline-offset:4px}
+.faq details p{margin:10px 0 0;color:var(--soft);max-width:70ch}
+.faqwrap{max-width:820px}
+</style>
+<section class="band faq">
+  <div class="wrap faqwrap">
+    <h2>Questions</h2>
+    <details open><summary>When does <span class="md">Microsoft To Do</span> close?</summary><p>Microsoft says its To Do apps retire on June 30, 2027, on iPhone, Android, Windows, Mac and the web. People with personal accounts get no replacement from Microsoft.</p></details>
+    <details><summary>Is DoLight made by Microsoft?</summary><p>No. DoLight is an independent app and is not affiliated with or endorsed by Microsoft.</p></details>
+    <details><summary>Will my <span class="md">To Do</span> lists be deleted when I move?</summary><p>No. DoLight copies your lists. Your originals in To Do stay exactly as they are, so you can keep using To Do while you try DoLight.</p></details>
+    <details><summary>Why join now instead of later?</summary><p>Your lists move over through Microsoft's own connection for apps. Microsoft says that connection will keep working after June 30, 2027, but it hasn't announced when it ends. Joining now puts you first in line to move while it's open, and locks the founding price.</p></details>
+    <details><summary>Can I back up my <span class="md">To Do</span> lists before then?</summary><p>We're building a free one-tap backup of your To Do lists. Waitlist members get it first, whether or not they switch.</p></details>
+    <details><summary>Is my data safe?</summary><p>You sign in on Microsoft's own screen, so we never see your password. Your lists are sent and stored encrypted. No ads, no tracking, and we will never sell your data. One tap exports everything, any time.</p></details>
+    <details><summary>Which devices will it work on?</summary><p>DoLight will be free on every device you use, just like To Do. We're starting with iPhone and a web version that works on Windows, Mac and Android. Tell us what you use when you join, and it helps us decide what comes first.</p></details>
+    <details><summary>What does it cost?</summary><p>Everything <span class="md">To Do</span> gave you is free: your lists, sync, sharing, My Day, steps and reminders. No trial, no time limit. Plus is optional, at $2.99 a month or $24.99 a year, for extras To Do never had, like a calendar view and due dates on steps. The first 1,000 waitlist members can get Plus for as long as DoLight runs for $39 once, paid only when we launch. You pay nothing today.</p></details>
+    <details><summary>When can I use it?</summary><p>DoLight is being built now. Founding members get in early 2027, months before <span class="md">To Do</span> closes on June 30, 2027. Join the waitlist and we'll email you the moment it's ready.</p></details>
+  </div>
+</section>
+
+<style>
+.join{background:var(--night);color:#eef0f5;text-align:left}
+.join h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
+.join p{color:#cfd3dd;margin:0 0 22px;max-width:56ch}
+.join p.fine{font-size:14px;color:#a9aebb;margin:-8px 0 0}
+.joinbox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+@media(max-width:760px){.join p.fine{font-size:14px;color:#a9aebb;margin:-8px 0 0}
+.joinbox{grid-template-columns:1fr}}
+</style>
+<section class="band join" id="join">
+  <div class="wrap joinbox">
+    <div>
+      <h2>Save your spot before the switch-off.</h2>
+      <p>Join free with a short form. You'll be first to move your lists, and you'll lock in every Plus upgrade for $39 once. Nothing to pay today, and no obligation to buy.</p><p class="fine">Already joined? <a href="#invite">Invite 3 friends and get Plus free.</a></p><p class="fine">We only use your email to tell you about DoLight. No spam, never sold, unsubscribe any time.</p>
+    </div>
+    <a class="btn" id="joinBtn" href="#join">Reserve my founding spot</a>
+  </div>
+</section>
+
+<style>
+footer{font-size:13px;color:var(--soft)}
+footer p{margin:0 0 6px;max-width:90ch}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <p>DoLight is an independent app, not affiliated with, endorsed by or sponsored by Microsoft. Microsoft and Microsoft To Do are trademarks of Microsoft Corporation, used here only to describe what DoLight works with.</p>
+    <p>© 2026 DoLight</p>
+  </div>
+</footer>
+
+<script>
+{
+  const FORM_URL = "https://tally.so/r/WJN8Gv";
+  /* Real count of founding sign-ups from the waitlist form. Updated by hand each day. */
+  const CAP = 1000, CLAIMED = 0;
+  const left = Math.max(0, CAP - CLAIMED);
+  for (const el of document.querySelectorAll(".left")) el.textContent = left.toLocaleString("en-US");
+  for (const el of document.querySelectorAll(".fill")) el.style.width = (CLAIMED / CAP * 100) + "%";
+  for (const id of ["joinTop","joinBtn","joinFound","joinMid"]) { const a=document.getElementById(id); if(FORM_URL!=="#join"){a.href=FORM_URL;a.target="_blank";a.rel="noopener";} }
+  const d=new Date();
+  document.getElementById("today").textContent=d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+  const scene=document.getElementById("scene"),flip=document.getElementById("flip"),cap=document.getElementById("cap");
+  const set=on=>{scene.classList.toggle("on",on);scene.classList.toggle("off",!on);flip.setAttribute("aria-pressed",String(on));cap.textContent=on?"You're home ✓":"Tap the switch";};
+  cap.addEventListener("click",()=>{ if(scene.classList.contains("hinting")) flip.click(); });
+  const stopHint=()=>scene.classList.remove("hinting");
+  flip.addEventListener("click",()=>{stopHint();set(flip.getAttribute("aria-pressed")!=="true");});
+  const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* The switch pulses to invite a tap. If nobody taps within ~7s of seeing it, it flips itself so everyone sees the move. */
+  let fired=false;
+  const go=()=>{ if(fired) return; fired=true; setTimeout(()=>{ if(scene.classList.contains("hinting")){ stopHint(); set(true); } }, reduce?0:7000); };
+  if("IntersectionObserver" in window){
+    const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting&&e.intersectionRatio>=.6)){ io.disconnect(); go(); } },{threshold:[.6]});
+    io.observe(flip);
+  } else go();
+  /* Share: phone share sheet when available, otherwise copy the link. Update SHARE_URL when the site moves. */
+  const SHARE_URL="https://dolightapp.github.io";
+  const SHARE_TEXT="Microsoft To Do shuts down June 30, 2027. DoLight moves all your lists over in one sign-in and keeps everything free. I joined the waitlist. If you join, put my email in \"Who invited you?\"";
+  const rmsg=document.getElementById("rmsg");
+  const copy=async()=>{ try{ await navigator.clipboard.writeText(SHARE_TEXT+" "+SHARE_URL); rmsg.textContent="Link copied. Paste it in a text, email or post."; }catch(e){ rmsg.textContent="Copy this link: "+SHARE_URL; } };
+  document.getElementById("copyBtn").addEventListener("click",copy);
+  document.getElementById("shareBtn").addEventListener("click",async()=>{ if(navigator.share){ try{ await navigator.share({title:"DoLight",text:SHARE_TEXT,url:SHARE_URL}); return; }catch(e){ if(e&&e.name==="AbortError") return; } } copy(); });
+  /* Countdown to the day Microsoft To Do stops working (June 30, 2027, viewer's local time). */
+  const END=new Date(2027,5,30,0,0,0).getTime(), pad=n=>String(n).padStart(2,"0");
+  const tick=()=>{ let t=Math.max(0,END-Date.now())/1000|0;
+    const dd=t/86400|0; t-=dd*86400; const hh=t/3600|0; t-=hh*3600; const mm=t/60|0, ss=t-mm*60;
+    cdD.textContent=dd; cdH.textContent=pad(hh); cdM.textContent=pad(mm); cdS.textContent=pad(ss); };
+  const cdD=document.getElementById("cdD"),cdH=document.getElementById("cdH"),cdM=document.getElementById("cdM"),cdS=document.getElementById("cdS");
+  tick(); setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
