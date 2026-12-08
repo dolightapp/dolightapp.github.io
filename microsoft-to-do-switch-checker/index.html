@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaving Microsoft To Do: what would you lose? (free checker)</title>
+<meta name="description" content="Tick the To Do features you use and see what Todoist, TickTick and Any.do keep when you import, based on a real side-by-side test.">
+<link rel="canonical" href="https://dolight.app/microsoft-to-do-switch-checker/">
+<meta property="og:title" content="Leaving Microsoft To Do: what would you lose?">
+<meta property="og:description" content="Tick the features you use and see which app keeps them.">
+<meta property="og:image" content="https://dolight.app/og.png">
+<meta property="og:url" content="https://dolight.app/microsoft-to-do-switch-checker/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#171b26">
+<link rel="icon" type="image/png" href="/favicon-64.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which app keeps the most when I leave Microsoft To Do?", "acceptedAnswer": {"@type": "Answer", "text": "In our December 8, 2026 test of the free importers, TickTick kept the most, including reminders. Todoist kept categories and lets you choose lists. None kept My Day or shared-list members."}}, {"@type": "Question", "name": "Can any app import My Day from Microsoft To Do?", "acceptedAnswer": {"@type": "Answer", "text": "No. Microsoft doesn't make My Day available to other apps, so no importer can bring it over. It resets each morning, so at most one day's picks are lost."}}]}
+</script>
+<style>
+:root{--lamp:#ffc83d;--ink:#171a22;--soft:#5a5f6d;--line:#e6e1d6;--red:#c8352a}
+*{box-sizing:border-box}
+body{margin:0;background:#fbf8f1;color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif}
+a{color:#2f5fbf}
+.top{background:#171b26;color:#eef0f5;padding:18px max(5vw,16px)}
+.top a{color:#eef0f5;text-decoration:none;font:600 20px Outfit,sans-serif;display:inline-flex;align-items:center;gap:10px}
+.top i{width:24px;height:24px;border-radius:7px;background:url(/logo-96.png) center/cover;display:block}
+main{max-width:720px;margin:0 auto;padding:32px max(5vw,16px) 48px}
+h1{font:700 clamp(30px,5vw,42px)/1.1 Outfit,sans-serif;letter-spacing:-.02em;margin:0 0 14px}
+h2{font:700 26px/1.2 Outfit,sans-serif;margin:36px 0 10px}
+.lede{font-size:19px;color:#333845}
+.updated{color:var(--soft);font-size:14px}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0}
+.box b{color:var(--red)}
+ol li,ul li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f3efe5}
+.cta{background:#171b26;color:#eef0f5;border-radius:18px;padding:24px;margin:36px 0}
+.cta h2{color:#fff;margin-top:0}
+.btn{display:inline-block;background:var(--lamp);color:#1a1405;font-weight:600;text-decoration:none;padding:14px 24px;border-radius:999px;margin-top:6px}
+.src{font-size:14px;color:var(--soft)}
+footer{max-width:720px;margin:0 auto;padding:0 max(5vw,16px) 40px;font-size:13px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header class="top"><a href="/"><i></i>DoLight</a></header>
+<main>
+<p class="updated">By the DoLight team · Based on our importer test, December 8, 2026</p>
+<h1>Leaving Microsoft To Do: what would you lose?</h1>
+<p class="lede">Tick the To Do features you actually use. We'll show what Todoist, TickTick and Any.do kept when we ran their free importers on the same lists, and what you'd need to redo by hand.</p>
+
+<form id="chk" class="box" onsubmit="return false">
+<b>I use…</b>
+<label><input type="checkbox" value="basic" checked> Lists with due dates and repeating tasks</label>
+<label><input type="checkbox" value="steps" checked> Steps and notes</label>
+<label><input type="checkbox" value="rem"> Reminders at a set time</label>
+<label><input type="checkbox" value="star"> The Important star</label>
+<label><input type="checkbox" value="cat"> Categories (coloured labels)</label>
+<label><input type="checkbox" value="done"> My completed tasks (history)</label>
+<label><input type="checkbox" value="myday"> My Day</label>
+<label><input type="checkbox" value="shared"> Lists shared with family or friends</label>
+</form>
+
+<div id="out"></div>
+
+<h2>Before you switch, whichever app you pick</h2>
+<ol>
+<li>Save each list as a PDF first (<a href="/export-microsoft-to-do/">here's how</a>).</li>
+<li>Write down who's on every shared list.</li>
+<li>After importing, open a few tasks and check reminders and repeats.</li>
+<li>Take back the importer's access at <a href="https://microsoft.com/consent">microsoft.com/consent</a>.</li>
+</ol>
+<p class="src">Results come from <a href="/microsoft-to-do-importer-test/">our test of the free plans</a> on December 8, 2026. Paid plans may keep more, and apps change, so check before you move.</p>
+
+<div class="cta">
+<h2>Want To Do to just carry on?</h2>
+<p>That's what we're building. DoLight looks and works like To Do, My Day included, and keeps what To Do gave you free. It isn't out yet. The waitlist is free.</p>
+<a class="btn" href="https://tally.so/r/WJN8Gv">Join the free waitlist</a> <a class="btn ghost" href="/">See how DoLight works</a>
+</div>
+
+<style>
+#chk label{display:block;margin:10px 0;font-size:17px;cursor:pointer}
+#chk input{width:20px;height:20px;vertical-align:-4px;margin-right:10px;accent-color:#ffc83d}
+.app{border:1px solid #cfd3dd;border-radius:14px;padding:16px 18px;margin:14px 0;background:#fff}
+.app h3{margin:0 0 6px}
+.app .score{font-weight:700}
+.app ul{margin:8px 0 0;padding-left:20px}
+.app .ok{color:#1f7a45}.app .no{color:#b3412f}
+.app .tip{font-size:15px;color:#555;margin-top:8px}
+</style>
+<script>
+const F={basic:"Lists, due dates and repeats",steps:"Steps and notes",rem:"Reminders at a set time",star:"The Important star",cat:"Categories",done:"Completed tasks",myday:"My Day",shared:"Sharing (the tasks come over, but family must be invited again)"};
+const A={
+ "Todoist":{keep:["basic","steps","star","cat","done"],tip:"The only one that lets you choose which lists to bring. Custom reminders are a paid feature."},
+ "TickTick":{keep:["basic","steps","rem","star","done"],tip:"Kept the most in our test, but brings every list over at once."},
+ "Any.do":{keep:["basic","steps","done"],tip:"Tick \"Also bring my completed tasks\" before you connect, or your history stays behind."}
+};
+function run(){
+ const sel=[...document.querySelectorAll('#chk input:checked')].map(i=>i.value);
+ const out=document.getElementById('out');
+ if(!sel.length){out.innerHTML='<p>Tick at least one feature above.</p>';return}
+ let h='';
+ Object.entries(A).sort((a,b)=>sel.filter(s=>b[1].keep.includes(s)).length-sel.filter(s=>a[1].keep.includes(s)).length).forEach(([n,a])=>{
+  const kept=sel.filter(s=>a.keep.includes(s)), lost=sel.filter(s=>!a.keep.includes(s));
+  h+='<div class="app"><h3>'+n+'</h3><div class="score">Keeps '+kept.length+' of your '+sel.length+'</div><ul>'+
+   kept.map(s=>'<li class="ok">Kept: '+F[s]+'</li>').join('')+lost.map(s=>'<li class="no">Lost: '+F[s]+'</li>').join('')+
+   '</ul><div class="tip">'+a.tip+'</div></div>';
+ });
+ if(sel.includes('myday')) h+='<p><b>About My Day:</b> no app can bring it over, because Microsoft doesn\'t let other apps read it. It starts fresh each morning anyway, so you lose one day\'s picks at most.</p>';
+ out.innerHTML=h;
+}
+document.getElementById('chk').addEventListener('change',run); run();
+</script>
+</main>
+<footer>DoLight is an independent app, not affiliated with, endorsed by or sponsored by Microsoft. Microsoft and Microsoft To Do are trademarks of Microsoft Corporation.</footer>
+</body>
+</html>
