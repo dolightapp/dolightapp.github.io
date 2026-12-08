@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We tested the Microsoft To Do importers: Todoist vs TickTick vs Any.do</title>
+<meta name="description" content="We ran the Todoist, TickTick and Any.do importers on the same Microsoft To Do lists. What came over, what got lost, and what to do before you move.">
+<link rel="canonical" href="https://dolight.app/microsoft-to-do-importer-test/">
+<meta property="og:title" content="We tested the Microsoft To Do importers">
+<meta property="og:description" content="Same lists, three importers: what came over and what quietly didn't.">
+<meta property="og:image" content="https://dolight.app/og.png">
+<meta property="og:url" content="https://dolight.app/microsoft-to-do-importer-test/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#171b26">
+<link rel="icon" type="image/png" href="/favicon-64.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which Microsoft To Do importer keeps the most?", "acceptedAnswer": {"@type": "Answer", "text": "In our December 8, 2026 test on free plans, TickTick kept the most: due dates, repeats, the reminder, steps, notes, the star and completed tasks. It dropped categories."}}, {"@type": "Question", "name": "Do importers keep My Day?", "acceptedAnswer": {"@type": "Answer", "text": "No. None of Todoist, TickTick or Any.do kept My Day in our test."}}, {"@type": "Question", "name": "Do shared To Do lists stay shared after importing?", "acceptedAnswer": {"@type": "Answer", "text": "No. All three importers created a private copy of the shared list, so the people on it need to be invited again."}}, {"@type": "Question", "name": "How do I remove an importer's access to my Microsoft account?", "acceptedAnswer": {"@type": "Answer", "text": "Go to microsoft.com/consent, click Edit next to the app, then Remove these permissions. Your To Do lists are not affected."}}]}
+</script>
+<style>
+:root{--lamp:#ffc83d;--ink:#171a22;--soft:#5a5f6d;--line:#e6e1d6;--red:#c8352a}
+*{box-sizing:border-box}
+body{margin:0;background:#fbf8f1;color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif}
+a{color:#2f5fbf}
+.top{background:#171b26;color:#eef0f5;padding:18px max(5vw,16px)}
+.top a{color:#eef0f5;text-decoration:none;font:600 20px Outfit,sans-serif;display:inline-flex;align-items:center;gap:10px}
+.top i{width:24px;height:24px;border-radius:7px;background:url(/logo-96.png) center/cover;display:block}
+main{max-width:720px;margin:0 auto;padding:32px max(5vw,16px) 48px}
+h1{font:700 clamp(30px,5vw,42px)/1.1 Outfit,sans-serif;letter-spacing:-.02em;margin:0 0 14px}
+h2{font:700 26px/1.2 Outfit,sans-serif;margin:36px 0 10px}
+.lede{font-size:19px;color:#333845}
+.updated{color:var(--soft);font-size:14px}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0}
+.box b{color:var(--red)}
+ol li,ul li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f3efe5}
+.cta{background:#171b26;color:#eef0f5;border-radius:18px;padding:24px;margin:36px 0}
+.cta h2{color:#fff;margin-top:0}
+.btn{display:inline-block;background:var(--lamp);color:#1a1405;font-weight:600;text-decoration:none;padding:14px 24px;border-radius:999px;margin-top:6px}
+.src{font-size:14px;color:var(--soft)}
+footer{max-width:720px;margin:0 auto;padding:0 max(5vw,16px) 40px;font-size:13px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header class="top"><a href="/"><i></i>DoLight</a></header>
+<main>
+<p class="updated">By the DoLight team · Tested December 8, 2026</p>
+<h1>We tested the Microsoft To Do importers: Todoist vs TickTick vs Any.do</h1>
+<p class="lede">Microsoft To Do retires on June 30, 2027, and <a href="https://support.microsoft.com/en-us/planner/to-do-to-planner">personal accounts get no Microsoft replacement</a>. Todoist, TickTick and Any.do all offer free importers. We wanted to know what really comes over, so we made one set of test lists in To Do and ran all three importers on it, on their free plans.</p>
+
+<div class="box"><b>The short version:</b> TickTick kept the most, including the reminder. Todoist is the only one that lets you choose lists, but it asks to change your To Do tasks, not just read them. Any.do leaves completed tasks behind unless you tick a box. <b>None of them kept My Day, and every shared list became a private copy.</b></div>
+
+<h2>What we tested</h2>
+<ul>
+<li>A bill due on a set date, repeating monthly, with a 9am reminder</li>
+<li>A task with two steps and a note</li>
+<li>A starred (important) task added to My Day, with a category</li>
+<li>One completed task</li>
+<li>A shared family grocery list</li>
+</ul>
+
+<h2>The results</h2>
+<table>
+<tr><th></th><th>Todoist</th><th>TickTick</th><th>Any.do</th></tr>
+<tr><td>Lists, due dates, monthly repeat</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Steps and notes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Reminder</td><td>No</td><td>Yes</td><td>No</td></tr>
+<tr><td>Important star</td><td>Yes (priority 1)</td><td>Yes (high priority)</td><td>No</td></tr>
+<tr><td>Category</td><td>Yes (as a label)</td><td>No</td><td>No</td></tr>
+<tr><td>Completed tasks</td><td>Yes</td><td>Yes</td><td>Only if you tick the box</td></tr>
+<tr><td>My Day</td><td>No</td><td>No</td><td>No</td></tr>
+<tr><td>Shared list stays shared</td><td>No</td><td>No</td><td>No</td></tr>
+<tr><td>Choose which lists</td><td>Yes</td><td>No, imports all</td><td>No, imports all</td></tr>
+<tr><td>Access it asks for</td><td>Read and change</td><td>Read only</td><td>Read only</td></tr>
+</table>
+
+<h2>Todoist: read and change access</h2>
+<p>Todoist's importer was the only one that let us pick lists, and it warned us that the shared list would come over "without inviting anyone." On Microsoft's permission screen, though, the "Todoist Importer" was marked <b>unverified</b> and asked to <b>create, read, update and delete</b> tasks, and to keep access when you're not using it. The other two only asked to read. Due dates, the monthly repeat, steps, the note, the star and the category all came over. The 9am reminder didn't.</p>
+<p><img src="todoist-permission.jpg" alt="Microsoft permission screen for Todoist Importer asking to create, read, update and delete tasks" width="380" loading="lazy" style="max-width:100%;height:auto;border-radius:12px;border:1px solid #cfd3dd"></p>
+
+<h2>TickTick: the most complete</h2>
+<p>TickTick only asked to read. It imported everything at once into a folder called "Microsoft To Do", so you can't leave a list behind. It kept the due date, the monthly repeat, the reminder at 9:00, the steps (as a checklist), the note and the star. It dropped the category.</p>
+<p><img src="ticktick-permission.jpg" alt="Microsoft permission screen for TickTick asking only to read tasks" width="380" loading="lazy" style="max-width:100%;height:auto;border-radius:12px;border:1px solid #cfd3dd"></p>
+
+<h2>Any.do: tick the completed-tasks box</h2>
+<p>Any.do is read only and marked as a verified publisher. Before it connects, it shows a box, "Also bring my completed tasks", that is <b>unticked by default</b>. We ticked it. It kept lists, the due date, the monthly repeat, steps and the note. The star and the category didn't come over, and Any.do's own "My day" was empty.</p>
+<p><img src="anydo-completed-box.jpg" alt="Any.do importer step with an unticked box: Also bring my completed tasks" width="480" loading="lazy" style="max-width:100%;height:auto;border-radius:12px;border:1px solid #cfd3dd"></p>
+
+<h2>What none of them kept</h2>
+<p><b>My Day</b> didn't survive anywhere, and the <b>shared family list</b> became a private copy every time. If you share lists, write down who's on each one before you move, so you can invite them again.</p>
+
+<h2>Before you move, in order</h2>
+<ol>
+<li>Save each list as a PDF first (<a href="/export-microsoft-to-do/">here's how</a>).</li>
+<li>Write down who's on every shared list.</li>
+<li>Import, then open a few tasks and check reminders and repeats.</li>
+<li>Take back the importer's access: go to <a href="https://microsoft.com/consent">microsoft.com/consent</a>, click Edit next to the app, then "Remove these permissions". Your To Do lists stay where they are.</li>
+</ol>
+<p class="src">Free plans, tested December 8, 2026 with a test Microsoft account. Apps change, so if you get a different result, <a href="mailto:hello.dolight@gmail.com">tell us</a> and we'll update this page.</p>
+
+<div class="cta">
+<h2>Wish My Day and shared lists just came along?</h2>
+<p>Full disclosure: that's what we're building. DoLight looks and works like To Do, brings your lists over with one sign-in, and keeps what To Do gave you free. It isn't out yet. The waitlist is free.</p>
+<a class="btn" href="/">See how DoLight works</a>
+</div>
+
+<p class="src">Sources: our own test · <a href="https://support.microsoft.com/en-us/planner/to-do-to-planner">Microsoft Support</a> · <a href="https://www.todoist.com/importer/microsoft-todo">Todoist importer</a> · <a href="https://www.any.do/importer/microsoft-todo">Any.do importer</a></p>
+<p>Related: <a href="/microsoft-to-do-alternatives/">Microsoft To Do alternatives for personal accounts</a> · <a href="/export-microsoft-to-do/">How to export Microsoft To Do</a> · <a href="/microsoft-to-do-shutting-down/">What happens to your lists</a></p>
+</main>
+<footer>DoLight is an independent app, not affiliated with, endorsed by or sponsored by Microsoft. Microsoft and Microsoft To Do are trademarks of Microsoft Corporation.</footer>
+</body>
+</html>
