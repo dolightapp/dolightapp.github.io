@@ -52,7 +52,7 @@ footer{max-width:720px;margin:0 auto;padding:0 max(5vw,16px) 40px;font-size:13px
 <h1>We tested the Microsoft To Do importers: Todoist vs TickTick vs Any.do</h1>
 <p class="lede">Microsoft To Do retires on June 30, 2027, and <a href="https://support.microsoft.com/en-us/planner/to-do-to-planner">personal accounts get no Microsoft replacement</a>. Todoist, TickTick and Any.do all offer free importers. We wanted to know what really comes over, so we made one set of test lists in To Do and ran all three importers on it, on their free plans.</p>
 
-<div class="box"><b>The short version:</b> TickTick kept the most, including the reminder. Todoist is the only one that lets you choose lists, but it asks to change your To Do tasks, not just read them. Any.do leaves completed tasks behind unless you tick a box. <b>None of them kept My Day, and every shared list became a private copy.</b></div>
+<div class="box"><b>The short version:</b> TickTick kept the most, including the reminder. Todoist is the only one that lets you choose lists, and it asks for broader access (read and edit) than the other two. Any.do only brings completed tasks if you tick a box. <b>None of them kept My Day, and every shared list arrived as a private list.</b></div>
 
 <h2>What we tested</h2>
 <ul>
@@ -78,8 +78,8 @@ footer{max-width:720px;margin:0 auto;padding:0 max(5vw,16px) 40px;font-size:13px
 <tr><td>Access it asks for</td><td>Read and change</td><td>Read only</td><td>Read only</td></tr>
 </table>
 
-<h2>Todoist: read and change access</h2>
-<p>Todoist's importer was the only one that let us pick lists, and it warned us that the shared list would come over "without inviting anyone." On Microsoft's permission screen, though, the "Todoist Importer" was marked <b>unverified</b> and asked to <b>create, read, update and delete</b> tasks, and to keep access when you're not using it. The other two only asked to read. Due dates, the monthly repeat, steps, the note, the star and the category all came over. The 9am reminder didn't. That's down to the free plan: <a href="https://www.todoist.com/help/account-and-billing/plans/todoist-plans-pricing-and-billing-faq-Vq2z0HWL6">custom reminders are a paid feature</a>, and Todoist's importer skips reminders over your plan's limits.</p>
+<h2>Todoist: lets you choose lists, asks for more access</h2>
+<p>Todoist's importer was the only one that let us pick lists, and it told us up front that the shared list would come over "without inviting anyone." Its permission request is broader than the other two: Microsoft's screen asks you to let "Todoist Importer" <b>create, read, update and delete</b> tasks and keep access afterwards, where TickTick and Any.do only ask to read. Todoist says your To Do lists stay untouched. (The screen also shows the importer as "unverified". In Microsoft's terms that means the publisher hasn't completed <a href="https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview">publisher verification</a>, not that the app is unsafe.) Due dates, the monthly repeat, steps, the note, the star and the category all came over. The 9am reminder didn't. That's down to the free plan: <a href="https://www.todoist.com/help/account-and-billing/plans/todoist-plans-pricing-and-billing-faq-Vq2z0HWL6">custom reminders are a paid feature</a>, and Todoist's importer skips reminders over your plan's limits.</p>
 <p><img src="todoist-permission.jpg" alt="Microsoft permission screen for Todoist Importer asking to create, read, update and delete tasks" width="380" loading="lazy" style="max-width:100%;height:auto;border-radius:12px;border:1px solid #cfd3dd"></p>
 
 <h2>TickTick: the most complete</h2>
@@ -91,7 +91,7 @@ footer{max-width:720px;margin:0 auto;padding:0 max(5vw,16px) 40px;font-size:13px
 <p><img src="anydo-completed-box.jpg" alt="Any.do importer step with an unticked box: Also bring my completed tasks" width="480" loading="lazy" style="max-width:100%;height:auto;border-radius:12px;border:1px solid #cfd3dd"></p>
 
 <h2>What none of them kept</h2>
-<p><b>My Day</b> didn't survive anywhere, and the <b>shared family list</b> became a private copy every time. If you share lists, write down who's on each one before you move, so you can invite them again.</p>
+<p><b>My Day</b> didn't survive anywhere, and the <b>shared family list</b> arrived as an ordinary private list every time. (Our test list was shared by invite link, without a second member, so we're reporting what we saw: no sharing came across.) If you share lists, write down who's on each one before you move, so you can invite them again.</p>
 
 <h2>Before you move, in order</h2>
 <ol>
