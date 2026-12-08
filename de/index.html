@@ -659,7 +659,7 @@ footer p{margin:0 0 6px;max-width:90ch}
 {
   let REF="";
   try{ REF=(new URLSearchParams(location.search).get("ref")||sessionStorage.getItem("dl_ref")||"").replace(/[^A-Za-z0-9_-]/g,"").slice(0,24); if(REF) sessionStorage.setItem("dl_ref",REF); }catch(e){}
-  const FORM_URL = "https://tally.so/r/WJN8Gv"+(REF?"?ref="+REF:"");
+  const FORM_URL = "https://tally.so/r/9NWx95"+(REF?"?ref="+REF:"");
   /* Real count of founding sign-ups from the waitlist form. Updated by hand each day. */
   const CAP = 1000, CLAIMED = 0;
   const left = Math.max(0, CAP - CLAIMED);
