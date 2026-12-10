@@ -41,7 +41,7 @@ a{color:#ffe08a}
 <p>We'll email you as soon as DoLight is ready to move your lists. Microsoft To Do closes on June 30, 2027. Nothing to pay today.</p>
 <p id="line" style="font-size:20px;font-weight:700;color:#ffc83d;margin:14px 0 4px"></p>
 <script>
-fetch('/count.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{const n=c.signups+1;const t=[10,25,50,100,250,500,1000].find(x=>x>=n);if(t)document.getElementById('line').textContent="You're one of the first "+t+" people on the list.";}).catch(()=>{});
+fetch('/count.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{const n=c.signups+(c.signups_de||0)+1;const t=[10,25,50,100,250,500,1000].find(x=>x>=n);if(t)document.getElementById('line').textContent="You're one of the first "+t+" people on the list.";}).catch(()=>{});
 </script>
 
 <div class="card">

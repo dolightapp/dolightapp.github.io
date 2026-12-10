@@ -39,6 +39,10 @@ a{color:#ffe08a}
 <a class="logo" href="/de/"><i></i>DoLight</a>
 <h1>Geschafft. Ihr Gründerplatz ist gesichert.</h1>
 <p>Wir schreiben Ihnen, sobald DoLight Ihre Listen umziehen kann. Microsoft To Do wird am 30. Juni 2027 eingestellt. Heute ist nichts zu bezahlen.</p>
+<p id="line" style="font-size:20px;font-weight:700;color:#ffc83d;margin:14px 0 4px"></p>
+<script>
+fetch('/count.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{const n=c.signups+(c.signups_de||0)+1;const t=[10,25,50,100,250,500,1000].find(x=>x>=n);if(t)document.getElementById('line').textContent="Sie gehören zu den ersten "+t+" auf der Liste.";}).catch(()=>{});
+</script>
 
 <div class="card">
   <h2>Kennen Sie jemanden, der To Do nutzt?</h2>
