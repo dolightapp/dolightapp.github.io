@@ -63,6 +63,9 @@ footer{max-width:720px;margin:0 auto;padding:0 max(5vw,16px) 40px;font-size:13px
 <label><input type="checkbox" value="done"> Meine erledigten Aufgaben (Verlauf)</label>
 <label><input type="checkbox" value="myday"> Mein Tag</label>
 <label><input type="checkbox" value="shared"> Mit Familie oder Freunden geteilte Listen</label>
+<p style="margin:14px 0 4px"><b>Wie viele Listen haben Sie?</b> <span style="color:#666">(links in To Do gezählt, ohne Mein Tag, Wichtig, Geplant und Aufgaben)</span></p>
+<input id="nl" type="number" min="1" max="500" inputmode="numeric" placeholder="z. B. 12" style="font-size:18px;padding:8px 10px;width:110px;border:1px solid #ccc;border-radius:8px">
+<label style="margin-top:8px"><input type="checkbox" id="big"> Eine meiner Listen hat mehr als 99 Aufgaben</label>
 </form>
 
 <div id="out"></div>
@@ -95,9 +98,10 @@ footer{max-width:720px;margin:0 auto;padding:0 max(5vw,16px) 40px;font-size:13px
 <script>
 const F={basic:"Listen, Fälligkeitsdaten und Wiederholungen",steps:"Schritte und Notizen",rem:"Erinnerungen zu einer festen Uhrzeit",star:"Der Wichtig-Stern",cat:"Kategorien",done:"Erledigte Aufgaben",myday:"Mein Tag",shared:"Teilen (die Aufgaben kommen mit, die Familie muss neu eingeladen werden)"};
 const A={
- "Todoist":{keep:["basic","steps","star","cat","done"],tip:"Als einzige App können Sie auswählen, welche Listen umziehen. Eigene Erinnerungen sind kostenpflichtig."},
+ "Todoist":{keep:["basic","steps","star","cat","done"],tip:"Als einzige App können Sie auswählen, welche Listen umziehen. Eigene Erinnerungen sind kostenpflichtig. Erledigte Aufgaben kommen durchgestrichen in der Liste an, erscheinen aber nicht in Todoists Verlauf erledigter Aufgaben."},
  "TickTick":{keep:["basic","steps","rem","star","done"],tip:"Hat in unserem Test am meisten übernommen, holt aber alle Listen auf einmal."},
- "Any.do":{keep:["basic","steps","done"],tip:"Haken Sie vor dem Verbinden „Also bring my completed tasks“ an, sonst bleibt Ihr Verlauf zurück."}
+ "Any.do":{keep:["basic","steps","done"],tip:"Haken Sie vor dem Verbinden „Also bring my completed tasks“ an, sonst bleibt Ihr Verlauf zurück."},
+ "Super Productivity":{keep:["basic","steps","star","cat"],tip:"Kostenlos, ohne Konto. Zeigt vor dem Import, was nicht mitkommt. Der Wichtig-Stern wird auf Wunsch zum Tag."}
 };
 function run(){
  const sel=[...document.querySelectorAll('#chk input:checked')].map(i=>i.value);
@@ -110,10 +114,19 @@ function run(){
    kept.map(s=>'<li class="ok">Übernommen: '+F[s]+'</li>').join('')+lost.map(s=>'<li class="no">Verloren: '+F[s]+'</li>').join('')+
    '</ul><div class="tip">'+a.tip+'</div></div>';
  });
+ const nl=parseInt(document.getElementById('nl').value)||0, big=document.getElementById('big').checked;
+ if(nl||big){
+  const L=[['Todoist',5,'persönliche Projekte','https://www.todoist.com/pricing'],['Superlist',5,'Listen (privat und geteilt zusammen)','https://superlist.com/pricing'],['TickTick',9,'Listen, 99 Aufgaben pro Liste','https://ticktick.com/upgrade']];
+  let r='<div class="app"><h3>Passen '+(nl?'Ihre '+nl+' Listen':'Ihre Listen')+' in einen kostenlosen Tarif?</h3><ul>';
+  L.forEach(([n,max,what,u])=>{const over=nl>max||(n==='TickTick'&&big);r+='<li class="'+(over?'no':'ok')+'">'+n+' kostenlos: bis zu '+max+' '+what+(over?(nl>max?' &ndash; '+(nl-max)+' zu viel':' &ndash; Ihre große Liste hat mehr als 99'):' &ndash; passt')+' (<a href="'+u+'">Preise</a>)</li>'});
+  r+='<li class="ok">Any.do kostenlos: keine Grenze bei Listen oder Aufgaben (<a href="https://support.any.do/en/articles/8609629-getting-started-with-any-do">Hilfeseite</a>)</li></ul><div class="tip">Zu viele? Kleine Listen vor dem Import zusammenlegen oder für die App bezahlen. Stand: 10. Dezember 2026, die Apps ändern ihre Grenzen gelegentlich.</div></div>';
+  h=r+h;
+ }
  if(sel.includes('myday')) h+='<p><b>Zu „Mein Tag“:</b> Keine App kann es übernehmen, weil Microsoft es für andere Apps nicht freigibt. Die Liste startet ohnehin jeden Morgen neu, Sie verlieren also höchstens die Auswahl eines Tages.</p>';
+ h+='<div class="app" style="background:#fff8e1;border-color:#f2c94c"><p style="margin:6px 0">Lieber gar nicht umlernen? <a href="https://tally.so/r/9NWx95?ref=check"><b>Auf die DoLight-Warteliste &rarr;</b></a> Wir schreiben Ihnen, sobald DoLight Ihre Listen übernehmen kann.</p></div>';
  out.innerHTML=h;
 }
-document.getElementById('chk').addEventListener('change',run); run();
+document.getElementById('chk').addEventListener('change',run); document.getElementById('nl').addEventListener('input',run); run();
 </script>
 </main>
 <footer>DoLight is an independent app, not affiliated with, endorsed by or sponsored by Microsoft. Microsoft and Microsoft To Do are trademarks of Microsoft Corporation.</footer>
