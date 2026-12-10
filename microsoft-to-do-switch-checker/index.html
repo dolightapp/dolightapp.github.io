@@ -74,7 +74,7 @@ footer{max-width:720px;margin:0 auto;padding:0 max(5vw,16px) 40px;font-size:13px
 <li>After importing, open a few tasks and check reminders and repeats.</li>
 <li>Take back the importer's access at <a href="https://account.live.com/consent/Manage">account.live.com/consent/Manage</a>.</li>
 </ol>
-<p class="src">Results come from <a href="/microsoft-to-do-importer-test/">our test of the free plans</a> on December 8, 2026. Paid plans may keep more, and apps change, so check before you move.</p>
+<p class="src">Results come from <a href="/microsoft-to-do-importer-test/">our tests of the free plans</a> on December 8 and 10, 2026. Paid plans may keep more, and apps change, so check before you move.</p>
 
 <div class="cta">
 <h2>Want To Do to just carry on?</h2>
@@ -97,7 +97,8 @@ const F={basic:"Lists, due dates and repeats",steps:"Steps and notes",rem:"Remin
 const A={
  "Todoist":{keep:["basic","steps","star","cat","done"],tip:"The only one that lets you choose which lists to bring. Custom reminders are a paid feature."},
  "TickTick":{keep:["basic","steps","rem","star","done"],tip:"Kept the most in our test, but brings every list over at once."},
- "Any.do":{keep:["basic","steps","done"],tip:"Tick \"Also bring my completed tasks\" before you connect, or your history stays behind."}
+ "Any.do":{keep:["basic","steps","done"],tip:"Tick \"Also bring my completed tasks\" before you connect, or your history stays behind."},
+ "Super Productivity":{keep:["basic","steps","star","cat"],tip:"Free, no account needed. It shows what won't come over before you import. Stars become an \"important\" tag if you tick a box."}
 };
 function run(){
  const sel=[...document.querySelectorAll('#chk input:checked')].map(i=>i.value);
@@ -111,6 +112,7 @@ function run(){
    '</ul><div class="tip">'+a.tip+'</div></div>';
  });
  if(sel.includes('myday')) h+='<p><b>About My Day:</b> no app can bring it over, because Microsoft doesn\'t let other apps read it. It starts fresh each morning anyway, so you lose one day\'s picks at most.</p>';
+ h+='<div class="app" style="background:#fff8e1;border-color:#f2c94c"><h3>Want help with your move?</h3><p style="margin:6px 0">The first 20 people get a free personal moving plan by email: how to back up, which app fits the way you use To Do (even if it isn\'t ours), and what to check after. <a href="https://tally.so/r/Kp6dN7?ref=checker"><b>Get my free plan &rarr;</b></a></p><p style="margin:6px 0">Or <a href="https://tally.so/r/WJN8Gv?ref=checker">join the DoLight waitlist</a> and we\'ll email you the day DoLight can move these lists for you.</p></div>';
  out.innerHTML=h;
 }
 document.getElementById('chk').addEventListener('change',run); run();
