@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Try DoLight: a clickable demo</title>
+<meta name="description" content="Click around a demo of DoLight, the To Do replacement being built for people leaving Microsoft To Do. Sample lists, nothing to sign in to.">
+<link rel="canonical" href="https://dolight.app/demo/">
+<meta property="og:title" content="Try DoLight: a clickable demo">
+<meta property="og:description" content="Same lists, same feel. Click around a demo with sample lists.">
+<meta property="og:image" content="https://dolight.app/og.png">
+<link rel="icon" href="/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f1,#12141b);--ink:light-dark(#171a22,#eef0f5);--soft:light-dark(#5a5f6d,#a9aebb);--lamp:#ffc83d;--lampdeep:#f2a900;--night:#171b26;--paper:light-dark(#ffffff,#1c2130);--line:light-dark(#e4e0d5,#2c3242);--side:light-dark(#f3efe4,#161a24)}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;display:flex;flex-direction:column}
+button{font:inherit;color:inherit}
+.bar{background:var(--night);color:#eef0f5;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar a{color:inherit}.bar .logo{font:600 18px Outfit,sans-serif;display:flex;align-items:center;gap:8px;text-decoration:none}
+.bar .logo img{width:26px;height:26px;border-radius:6px}
+.bar .note{font-size:13px;color:#cfd3dd;flex:1;min-width:200px}
+.bar .join{background:var(--lamp);color:#1a1405;border-radius:999px;padding:8px 16px;font-weight:600;text-decoration:none;font-size:14px;white-space:nowrap}
+.app{flex:1;display:flex;min-height:0}
+aside{width:260px;background:var(--side);border-right:1px solid var(--line);padding:12px 8px;overflow:auto;flex-shrink:0}
+aside .it{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border:0;background:none;border-radius:8px;cursor:pointer;text-align:left}
+aside .it:hover{background:color-mix(in srgb,var(--lamp) 14%,transparent)}
+aside .it.on{background:color-mix(in srgb,var(--lamp) 26%,transparent);font-weight:600}
+aside .it .n{margin-left:auto;color:var(--soft);font-size:13px}
+aside .ic{width:18px;text-align:center}
+aside hr{border:0;border-top:1px solid var(--line);margin:8px 6px}
+aside .grp{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);padding:10px 12px 4px}
+aside .newl{color:var(--soft)}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+.head{padding:22px 24px 8px}
+.head h1{font:700 28px Outfit,sans-serif;margin:0}
+.head .sub{color:var(--soft);font-size:14px;margin-top:2px}
+.add{margin:10px 24px;display:flex;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.add input{flex:1;border:0;background:none;outline:none;font:inherit;color:inherit}
+.add span{color:var(--lampdeep);font-size:20px;line-height:1}
+.tasks{flex:1;overflow:auto;padding:0 24px 30px}
+.t{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:6px 0}
+.t .ck{width:20px;height:20px;border-radius:50%;border:2px solid var(--soft);background:none;cursor:pointer;flex-shrink:0;padding:0}
+.t.done .ck{background:var(--lamp);border-color:var(--lamp)}
+.t.done .ti{text-decoration:line-through;color:var(--soft)}
+.t .body{flex:1;min-width:0}.t .meta{font-size:12px;color:var(--soft)}
+.t .star{border:0;background:none;cursor:pointer;font-size:18px;color:var(--soft)}
+.t .star.on{color:var(--lampdeep)}
+.t .sun{border:0;background:none;cursor:pointer;font-size:13px;color:var(--soft);white-space:nowrap}
+.donehd{margin:18px 0 4px;font-size:13px;color:var(--soft);font-weight:600}
+.empty{color:var(--soft);padding:30px 0;text-align:center}
+.menu{display:none}
+@media (max-width:720px){aside{position:fixed;top:0;bottom:0;left:0;z-index:5;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 30px #0006}
+ aside.open{transform:none}.menu{display:inline-block;border:0;background:none;font-size:22px;cursor:pointer;margin-right:6px}
+ .head{padding:16px 16px 6px}.add{margin:8px 16px}.tasks{padding:0 16px 30px}}
+.tip{margin:12px 24px 0;font-size:13px;color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a class="logo" href="/"><img src="/logo-96.png" alt="">DoLight</a>
+  <span class="note">This is a demo with sample lists. It isn't connected to Microsoft To Do, and nothing you type leaves this page.</span>
+  <a class="join" href="https://tally.so/r/WJN8Gv">Join the free waitlist</a>
+</div>
+<div class="app">
+  <aside id="side"></aside>
+  <main>
+    <div class="head"><button class="menu" id="menu" aria-label="Lists">&#9776;</button><h1 id="title" style="display:inline"></h1><div class="sub" id="sub"></div></div>
+    <div class="add"><span>+</span><input id="new" placeholder="Add a task" aria-label="Add a task"></div>
+    <div class="tasks" id="tasks"></div>
+    <p class="tip">Try it: tick a task, star one, or tap "My Day" to add it to today.</p>
+  </main>
+</div>
+<script>
+const today=new Date(); const fmt=d=>d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+const plus=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return fmt(d)};
+const S={view:'myday',lists:[
+ {id:'tasks',name:'Tasks',icon:'&#8962;',smart:false,group:null},
+ {id:'groc',name:'Family groceries',icon:'&#128722;',group:null,shared:true},
+ {id:'home',name:'Home',icon:'&#127968;',group:'House projects'},
+ {id:'garden',name:'Garden',icon:'&#127793;',group:'House projects'},
+ {id:'trip',name:'Summer trip',icon:'&#9992;',group:null}],
+ tasks:[
+ {id:1,list:'groc',t:'Milk',done:false},{id:2,list:'groc',t:'Bread',done:false},{id:3,list:'groc',t:'Birthday candles',done:false,star:true},
+ {id:4,list:'home',t:'Pay water bill',due:plus(5),repeat:'Monthly',my:true},{id:5,list:'home',t:'Clean the gutters',note:'2 steps',my:false},
+ {id:6,list:'home',t:'Book dentist for Emma',star:true,my:true},{id:7,list:'garden',t:'Plant spring bulbs',due:plus(2)},
+ {id:8,list:'trip',t:'Renew passports',star:true,due:plus(14)},{id:9,list:'trip',t:'Book the cabin'},
+ {id:10,list:'tasks',t:'Call the plumber',my:true},{id:11,list:'home',t:'Return library books',done:true}]};
+try{const s=JSON.parse(localStorage.getItem('dolight-demo')||'null'); if(s&&s.tasks)Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem('dolight-demo',JSON.stringify({tasks:S.tasks,view:S.view}))}catch(e){}};
+const smart=[{id:'myday',name:'My Day',icon:'&#9728;'},{id:'imp',name:'Important',icon:'&#9734;'},{id:'plan',name:'Planned',icon:'&#128197;'},{id:'all',name:'All',icon:'&#8734;'}];
+function filt(v){const T=S.tasks; if(v==='myday')return T.filter(x=>x.my); if(v==='imp')return T.filter(x=>x.star); if(v==='plan')return T.filter(x=>x.due); if(v==='all')return T; return T.filter(x=>x.list===v)}
+function side(){const a=document.getElementById('side'); let h='';
+ smart.forEach(s=>{h+=`<button class="it ${S.view===s.id?'on':''}" data-v="${s.id}"><span class="ic">${s.icon}</span>${s.name}<span class="n">${filt(s.id).filter(x=>!x.done).length||''}</span></button>`});
+ h+='<hr>'; let g=null;
+ S.lists.forEach(l=>{if(l.group&&l.group!==g){g=l.group;h+=`<div class="grp">${g}</div>`} if(!l.group&&g){g=null}
+  h+=`<button class="it ${S.view===l.id?'on':''}" data-v="${l.id}" ${l.group?'style="padding-left:22px"':''}><span class="ic">${l.icon}</span>${l.name}${l.shared?' &#128101;':''}<span class="n">${filt(l.id).filter(x=>!x.done).length||''}</span></button>`});
+ h+=`<button class="it newl" onclick="alert('In the demo the lists are fixed. In DoLight you can add as many as you like.')"><span class="ic">+</span>New list</button>`;
+ a.innerHTML=h; a.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{S.view=b.dataset.v;save();render();a.classList.remove('open')})}
+function row(x){const l=S.lists.find(l=>l.id===x.list); const m=[S.view.length<6&&smart.some(s=>s.id===S.view)?l.name:null,x.due?'Due '+x.due:null,x.repeat,x.note].filter(Boolean).join(' · ');
+ return `<div class="t ${x.done?'done':''}"><button class="ck" aria-label="Complete" data-c="${x.id}"></button><div class="body"><div class="ti">${x.t.replace(/</g,'&lt;')}</div>${m?`<div class="meta">${m}</div>`:''}</div><button class="sun" data-m="${x.id}">${x.my?'&#9728; In My Day':'+ My Day'}</button><button class="star ${x.star?'on':''}" data-s="${x.id}" aria-label="Important">${x.star?'&#9733;':'&#9734;'}</button></div>`}
+function render(){side(); const s=smart.find(s=>s.id===S.view), l=S.lists.find(l=>l.id===S.view);
+ document.getElementById('title').innerHTML=s?s.name:l.name; document.getElementById('sub').textContent=S.view==='myday'?fmt(today):(l&&l.shared?'Shared with your family':'');
+ const T=filt(S.view), open=T.filter(x=>!x.done), done=T.filter(x=>x.done); let h=open.map(row).join('');
+ if(!T.length)h=`<div class="empty">${S.view==='myday'?'Nothing in My Day yet. Tap "+ My Day" on any task.':'No tasks here.'}</div>`;
+ if(done.length)h+=`<div class="donehd">Completed ${done.length}</div>`+done.map(row).join('');
+ const box=document.getElementById('tasks'); box.innerHTML=h;
+ box.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const x=S.tasks.find(x=>x.id==b.dataset.c);x.done=!x.done;save();render()});
+ box.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const x=S.tasks.find(x=>x.id==b.dataset.s);x.star=!x.star;save();render()});
+ box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const x=S.tasks.find(x=>x.id==b.dataset.m);x.my=!x.my;save();render()})}
+document.getElementById('new').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim()){const v=S.view, list=S.lists.some(l=>l.id===v)?v:'tasks';
+ S.tasks.unshift({id:Date.now(),list,t:e.target.value.trim(),my:v==='myday',star:v==='imp'}); e.target.value=''; save(); render()}});
+document.getElementById('menu').onclick=()=>document.getElementById('side').classList.toggle('open');
+render();
+</script>
+</body>
+</html>
