@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What we've learned moving Microsoft To Do lists | DoLight</title>
+<meta name="description" content="Every lesson from DoLight's tests of moving Microsoft To Do lists: importers, list groups, hashtags, free-plan limits, finished tasks and what Microsoft promised.">
+<link rel="canonical" href="https://dolight.app/what-we-learned/">
+<meta property="og:title" content="What we've learned so far">
+<meta property="og:description" content="Every test we've run on moving Microsoft To Do lists, and what it taught us.">
+<meta property="og:image" content="https://dolight.app/og.png">
+<meta property="og:url" content="https://dolight.app/what-we-learned/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#171b26">
+<link rel="icon" type="image/png" href="/favicon-64.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What has DoLight learned from testing Microsoft To Do importers?", "acceptedAnswer": {"@type": "Answer", "text": "None of the apps we tested kept My Day or the people on a shared list, the importers we retested didn't keep list groups, hashtags stayed plain text, and only TickTick and Superlist kept our reminder. Free plans also limit how many lists you can bring."}}]}
+</script>
+<style>
+:root{--lamp:#ffc83d;--ink:#171a22;--soft:#5a5f6d;--line:#e6e1d6;--red:#c8352a}
+*{box-sizing:border-box}
+body{margin:0;background:#fbf8f1;color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif}
+a{color:#2f5fbf}
+.top{background:#171b26;color:#eef0f5;padding:18px max(5vw,16px)}
+.top a{color:#eef0f5;text-decoration:none;font:600 20px Outfit,sans-serif;display:inline-flex;align-items:center;gap:10px}
+.top i{width:24px;height:24px;border-radius:7px;background:url(/logo-96.png) center/cover;display:block}
+main{max-width:720px;margin:0 auto;padding:32px max(5vw,16px) 48px}
+h1{font:700 clamp(30px,5vw,42px)/1.1 Outfit,sans-serif;letter-spacing:-.02em;margin:0 0 14px}
+h2{font:700 26px/1.2 Outfit,sans-serif;margin:36px 0 10px}
+.lede{font-size:19px;color:#333845}
+.updated{color:var(--soft);font-size:14px}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0}
+.box b{color:var(--red)}
+ol li,ul li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f3efe5}
+.cta{background:#171b26;color:#eef0f5;border-radius:18px;padding:24px;margin:36px 0}
+.cta h2{color:#fff;margin-top:0}
+.btn{display:inline-block;background:var(--lamp);color:#1a1405;font-weight:600;text-decoration:none;padding:14px 24px;border-radius:999px;margin-top:6px}
+.src{font-size:14px;color:var(--soft)}
+footer{max-width:720px;margin:0 auto;padding:0 max(5vw,16px) 40px;font-size:13px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header class="top"><a href="/"><i></i>DoLight</a></header>
+<main>
+<p class="updated">By the DoLight team · Started December 11, 2026 · We add to this after every test</p>
+<h1>What we've learned so far</h1>
+<p class="lede">We're building DoLight, a To Do look-alike, in public. Before writing a line of the app, we're testing what actually happens to To Do lists when people move. Here's every lesson so far, where it came from, and what it changes for us. A lot of it started with a question from someone like you.</p>
+
+<h2>Dec 8 · The free importers don't move everything</h2>
+<p>We built one test To Do account and ran it through TickTick, Todoist and Any.do. Lists, due dates and repeats came over everywhere. My Day never did, and our shared family list arrived private every time. <a href="/microsoft-to-do-importer-test/">Full test</a></p>
+<p><b>What it changes for us:</b> moving your lists is the easy part. Who's on a shared list and what's in your My Day are the parts people lose, so that's where we're putting our attention.</p>
+
+<h2>Dec 9 · List groups can't be read by any app</h2>
+<p>A Reddit reader asked about list groups. We put a list inside a group and reran the importers: none kept the group. The reason: the connection Microsoft gives other apps doesn't say which group a list is in, and Microsoft's own page says groups have no direct equivalent in Planner.</p>
+<p><b>What it changes for us:</b> this applies to DoLight too, so we won't claim otherwise. A screenshot of your sidebar today is the safest map. <a href="/save-microsoft-to-do-lists/">Save checklist</a></p>
+
+<h2>Dec 9 · #Hashtags stay plain text</h2>
+<p>A YouTube commenter asked whether their #tags would survive. In TickTick, Todoist and Any.do, they came over as plain text in the task name, not as tags.</p>
+
+<h2>Dec 10 · Free plans have list limits nobody mentions</h2>
+<p>Todoist's free plan allows 5 projects and Superlist's 5 lists, from their own pricing pages. Someone with 12 lists can hit a wall halfway through moving. <a href="/microsoft-to-do-switch-checker/">Check yours</a></p>
+
+<h2>Dec 10 · Finished-task history is easy to lose</h2>
+<p>A reader who reviews his ticked-off tasks asked about this. TickTick showed ours in its Completed view. Todoist brought it over, but its "My completed tasks" history was empty. Any.do needs a box ticked before you connect, and Super Productivity didn't bring finished tasks at all.</p>
+
+<h2>Dec 11 · A sync is not the same as an import</h2>
+<p>Superlist came up in a 55K-view YouTube video, so we tested it. It keeps To Do and Superlist in sync, which is why Microsoft's screen asks for permission to create, change and delete your tasks, not just read them. It was one of only two apps, with TickTick, that kept our 9am reminder. <a href="/microsoft-to-do-importer-test/">Details</a></p>
+
+<h2>Dec 11 · What Microsoft actually promised</h2>
+<p>We read Microsoft's own pages line by line: your lists aren't deleted on June 30, 2027, other apps can still reach them after that until Microsoft gives separate notice, and an export is promised with no date yet. <a href="/microsoft-to-do-june-30-2027/">Word for word, with sources</a></p>
+
+<h2>Help us learn the next thing</h2>
+<p>Scared to lose something we haven't tested? Comment under any of <a href="/tests/">our test videos</a> or our posts. We'll test it, tag you, and share the result free on TikTok, YouTube, X, Tumblr, Substack and here.</p>
+
+<div class="cta">
+<h2>Or keep To Do the way it is</h2>
+<p>We're building DoLight: it looks and works like To Do, and what To Do gave you free stays free. It isn't out yet. The waitlist is free.</p>
+<a class="btn" href="https://tally.so/r/WJN8Gv">Join the free waitlist</a> <a class="btn ghost" href="/tests/">Watch our tests</a>
+</div>
+</main>
+<footer>DoLight is an independent app, not affiliated with, endorsed by or sponsored by Microsoft. Microsoft and Microsoft To Do are trademarks of Microsoft Corporation. DoLight&trade; and the DoLight light-switch logo are trademarks of DoLight, in use since December 2026. <a href="/privacy/">Privacy</a></footer>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4c57a5adf06a48c89be371ad138e5668"}'></script>
+</body>
+</html>
