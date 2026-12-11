@@ -52,7 +52,9 @@ main{flex:1;display:flex;flex-direction:column;min-width:0}
  aside.open{transform:none}.menu{display:inline-block;border:0;background:none;font-size:22px;cursor:pointer;margin-right:6px}
  .head{padding:16px 16px 6px}.add{margin:8px 16px}.tasks{padding:0 16px 30px}}
 .tip{margin:12px 24px 0;font-size:13px;color:var(--soft)}
-.fb{margin-left:auto;margin-right:10px;padding:7px 12px;border-radius:999px;background:#ffc83d;color:#1a1405;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.bar a.fb{margin-left:auto;margin-right:10px;padding:7px 12px;border-radius:999px;background:#ffc83d;color:#1a1405;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+@media (max-width:600px){.bar .note{display:none}.bar{flex-wrap:nowrap}.bar a.fb{font-size:13px;padding:6px 10px}}
+.hint{font-size:14px;color:#6b7280;margin:6px 0 0}
 </style>
 <style>
 .intro{max-width:560px;margin:40px auto;padding:0 20px;text-align:center}
@@ -84,7 +86,7 @@ main{flex:1;display:flex;flex-direction:column;min-width:0}
 </ul>
 <button class="signin" id="signin">Sign in with Microsoft</button>
 <div class="err" id="err"></div>
-<p class="small" style="margin-top:18px;font-size:14px;opacity:.75">After you look around, <a href="https://tally.so/r/VpZZJy?ref=preview" target="_blank" rel="noopener">tell us in 30 seconds</a> what looked right or wrong. <a href="/privacy/">Privacy</a></p>
+<p class="small" style="margin-top:18px;font-size:14px;opacity:.75">No To Do account? <a href="/demo/">See DoLight with sample lists</a>.<br>After you look around, <a href="https://tally.so/r/VpZZJy?ref=preview" target="_blank" rel="noopener">tell us in 30 seconds</a> what looked right or wrong. <a href="/privacy/">Privacy</a></p>
 </div>
 <div class="app" id="app" hidden>
 <aside id="side"></aside>
@@ -113,7 +115,11 @@ async function load(acct){$("intro").hidden=true;$("app").hidden=false;$("out").
   for(const l of lists){l.tasks=await g(`https://graph.microsoft.com/v1.0/me/todo/lists/${l.id}/tasks?$top=100`,t)}
   lists.sort((a,b)=>(a.wellknownListName==="defaultList"?-1:0)-(b.wellknownListName==="defaultList"?-1:0));
   $("side").innerHTML='<div class="grp">Your To Do lists</div>'+lists.map((l,i)=>`<button class="it" data-i="${i}"><span class="ic">${l.isShared?"&#128101;":"&#9776;"}</span>${esc(name(l))}<span class="n">${l.tasks.filter(t=>t.status!=="completed").length||""}</span></button>`).join("")+'<hr><div class="grp">Not shown</div><div class="it newl">My Day and list groups: Microsoft doesn\'t share these with other apps.</div>';
-  $("side").querySelectorAll(".it[data-i]").forEach(b=>b.onclick=()=>show(+b.dataset.i));if(lists.length)show(0)}
+  $("side").querySelectorAll(".it[data-i]").forEach(b=>b.onclick=()=>show(+b.dataset.i));
+  const total=lists.reduce((n,l)=>n+l.tasks.length,0);let first=lists.findIndex(l=>l.tasks.some(t=>t.status!=="completed"));if(first<0)first=lists.findIndex(l=>l.tasks.length);if(first<0)first=0;
+  if(lists.length)show(first);
+  if(!total){$("tasks").innerHTML='<div class="empty">This Microsoft account has no To Do tasks yet, so there is nothing to show.<br><br>Add a task or two in Microsoft To Do, then come back and refresh this page. Or see <a href="/demo/">DoLight with sample lists</a>.</div>'}
+  else if(lists.length>1&&innerWidth<=720){$("ls").insertAdjacentHTML("afterend",'<p class="hint">Tap &#9776; to see all '+lists.length+' of your lists.</p>')}}
  catch(e){$("lt").textContent="Something went wrong";$("tasks").innerHTML='<div class="empty">'+esc(e.message)+'. Try signing in again.</div>'}}
 $("signin").onclick=()=>app.loginRedirect({scopes:SCOPES,prompt:"select_account"});
 $("out").onclick=()=>app.logoutRedirect({postLogoutRedirectUri:"https://dolight.app/preview/"});
