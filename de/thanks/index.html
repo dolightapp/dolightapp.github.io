@@ -67,7 +67,7 @@ fetch('/count.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{const n=c.sig
 (function(){
   var p=new URLSearchParams(location.search), c=(p.get("c")||"").replace(/[^A-Za-z0-9_-]/g,"").slice(0,24);
   var url="https://dolight.app/de/"+(c?"?ref="+c:"");
-  var msg="Microsoft stellt To Do im Juni ein. Ich stehe auf der Warteliste für DoLight, einen kostenlosen Ersatz, der gleich aussieht und die Listen mitnimmt. Falls du To Do nutzt, hier mein Link: ";
+  var msg="Microsoft stellt To Do im Juni ein. Ich stehe auf der Warteliste für DoLight, einen kostenlosen To-Do-Ersatz, der so aussehen und funktionieren soll wie gewohnt. Falls du To Do nutzt, hier mein Link: ";
   document.getElementById("mylink").textContent=url.replace("https://","");
   document.getElementById("sms").href="sms:?&body="+encodeURIComponent(msg+url);
   document.getElementById("mail").href="mailto:?subject="+encodeURIComponent("Bevor Microsoft To Do eingestellt wird")+"&body="+encodeURIComponent(msg+url);

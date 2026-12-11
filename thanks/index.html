@@ -67,7 +67,7 @@ fetch('/count.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{const n=c.sig
 (function(){
   var p=new URLSearchParams(location.search), c=(p.get("c")||"").replace(/[^A-Za-z0-9_-]/g,"").slice(0,24);
   var url="https://dolight.app/"+(c?"?ref="+c:"");
-  var msg="Microsoft is shutting down To Do next June. I joined the waitlist for DoLight, a free replacement that looks the same and moves your lists over. If you use To Do, here's my link: ";
+  var msg="Microsoft is shutting down To Do next June. I joined the waitlist for DoLight, a free To Do replacement being built to look and work the same. If you use To Do, here's my link: ";
   document.getElementById("mylink").textContent=url.replace("https://","");
   document.getElementById("sms").href="sms:?&body="+encodeURIComponent(msg+url);
   document.getElementById("mail").href="mailto:?subject="+encodeURIComponent("Before Microsoft To Do shuts down")+"&body="+encodeURIComponent(msg+url);
