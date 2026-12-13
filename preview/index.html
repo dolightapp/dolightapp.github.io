@@ -55,6 +55,15 @@ main{flex:1;display:flex;flex-direction:column;min-width:0}
 .bar a.fb{margin-left:auto;margin-right:10px;padding:7px 12px;border-radius:999px;background:#ffc83d;color:#1a1405;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
 @media (max-width:600px){.bar .note{display:none}.bar{flex-wrap:nowrap}.bar a.fb{font-size:13px;padding:6px 10px}}
 .hint{font-size:14px;color:#6b7280;margin:6px 0 0}
+.bar .sv{border:0;background:#fff;color:#1a1405;border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;margin-left:auto}
+.bar .sv+a.fb{margin-left:0}
+.bk{position:fixed;inset:0;background:#0008;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}
+.bk .box{background:var(--paper);color:var(--ink);border-radius:16px;max-width:460px;width:100%;padding:22px;box-shadow:0 10px 40px #0006}
+.bk h2{font:700 22px Outfit,sans-serif;margin:0 0 6px}.bk p{color:var(--soft);font-size:14px;margin:6px 0}
+.bk .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer}
+.bk .opt b{display:block;font-size:15px}.bk .opt span{font-size:13px;color:var(--soft)}
+.bk .x{float:right;border:0;background:none;font-size:22px;cursor:pointer;color:var(--soft)}
+@media (max-width:600px){.bar .sv{font-size:13px;padding:6px 10px}}
 </style>
 <style>
 .intro{max-width:560px;margin:40px auto;padding:0 20px;text-align:center}
@@ -71,6 +80,7 @@ main{flex:1;display:flex;flex-direction:column;min-width:0}
 <body>
 <div class="bar"><a class="logo" href="/"><img src="/logo-96.png" alt="">DoLight</a>
 <span class="note">Preview: your real To Do lists, read-only. Nothing is saved or sent to us.</span>
+<button class="sv" id="sv" hidden>Save a copy</button>
 <a class="fb" href="https://tally.so/r/VpZZJy?ref=preview" target="_blank" rel="noopener">Feedback (30 sec)</a>
 <button class="out" id="out" hidden>Sign out</button></div>
 <div id="intro" class="intro">
@@ -93,6 +103,14 @@ main{flex:1;display:flex;flex-direction:column;min-width:0}
 <main><div class="head"><button class="menu" id="menu" aria-label="Lists">&#9776;</button><h1 id="lt"></h1><div class="sub" id="ls"></div></div>
 <div class="tasks" id="tasks"></div></main>
 </div>
+<div class="bk" id="bk" hidden><div class="box"><button class="x" id="bkx" aria-label="Close">&times;</button>
+<h2>Save a copy of your lists</h2>
+<p id="bkn"></p>
+<button class="opt" id="bcsv"><b>Spreadsheet</b><span>Every task, step, note, due date and reminder. Opens in Excel, Numbers or Google Sheets.</span></button>
+<button class="opt" id="bpdf"><b>Printable copy</b><span>All your lists on paper or as a PDF (choose "Save as PDF" when the print screen opens).</span></button>
+<button class="opt" id="bjson"><b>Full backup file</b><span>Everything Microsoft shares with apps, in one file (JSON). Good to keep, even if you never open it.</span></button>
+<p>Made on this page, in your browser. Nothing is sent to DoLight. Not included: My Day, list groups and who you share lists with (Microsoft doesn't share these with other apps), so screenshot those.</p>
+</div></div>
 <script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@3.28.1/lib/msal-browser.min.js"></script>
 <script>
 const SCOPES=["Tasks.Read"];
@@ -112,15 +130,35 @@ function show(i){cur=i;const l=lists[i];document.querySelectorAll("aside .it").f
  $("side").classList.remove("open")}
 async function load(acct){$("intro").hidden=true;$("app").hidden=false;$("out").hidden=false;$("lt").textContent="Loading your lists…";
  try{const t=await token(acct);if(!t)return;lists=await g("https://graph.microsoft.com/v1.0/me/todo/lists",t);
-  for(const l of lists){l.tasks=await g(`https://graph.microsoft.com/v1.0/me/todo/lists/${l.id}/tasks?$top=100`,t)}
+  for(const l of lists){try{l.tasks=await g(`https://graph.microsoft.com/v1.0/me/todo/lists/${l.id}/tasks?$top=100&$expand=checklistItems`,t)}catch(e){l.tasks=await g(`https://graph.microsoft.com/v1.0/me/todo/lists/${l.id}/tasks?$top=100`,t)}}
   lists.sort((a,b)=>(a.wellknownListName==="defaultList"?-1:0)-(b.wellknownListName==="defaultList"?-1:0));
   $("side").innerHTML='<div class="grp">Your To Do lists</div>'+lists.map((l,i)=>`<button class="it" data-i="${i}"><span class="ic">${l.isShared?"&#128101;":"&#9776;"}</span>${esc(name(l))}<span class="n">${l.tasks.filter(t=>t.status!=="completed").length||""}</span></button>`).join("")+'<hr><div class="grp">Not shown</div><div class="it newl">My Day and list groups: Microsoft doesn\'t share these with other apps.</div>';
   $("side").querySelectorAll(".it[data-i]").forEach(b=>b.onclick=()=>show(+b.dataset.i));
   const total=lists.reduce((n,l)=>n+l.tasks.length,0);let first=lists.findIndex(l=>l.tasks.some(t=>t.status!=="completed"));if(first<0)first=lists.findIndex(l=>l.tasks.length);if(first<0)first=0;
   if(lists.length)show(first);
+  if(total){$("sv").hidden=false;if(sessionStorage.getItem("dl_mode")==="backup"){sessionStorage.removeItem("dl_mode");openBk()}}
   if(!total){$("tasks").innerHTML='<div class="empty">This Microsoft account has no To Do tasks yet, so there is nothing to show.<br><br>Add a task or two in Microsoft To Do, then come back and refresh this page. Or see <a href="/demo/">DoLight with sample lists</a>.</div>'}
   else if(lists.length>1&&innerWidth<=720){$("ls").insertAdjacentHTML("afterend",'<p class="hint">Tap &#9776; to see all '+lists.length+' of your lists.</p>')}}
  catch(e){$("lt").textContent="Something went wrong";$("tasks").innerHTML='<div class="empty">'+esc(e.message)+'. Try signing in again.</div>'}}
+const strip=h=>String(h||"").replace(/<br\s*\/?>/gi,"\n").replace(/<\/p>/gi,"\n").replace(/<[^>]+>/g,"").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\n{3,}/g,"\n\n").trim();
+const dt=x=>x&&x.dateTime?new Date(x.dateTime.replace(/Z?$/,"Z")).toLocaleString(undefined,{year:"numeric",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:(x.timeZone&&x.timeZone!=="UTC")?undefined:undefined}):"";
+const dd=x=>x&&x.dateTime?new Date(x.dateTime.replace(/Z?$/,"Z")).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric",timeZone:"UTC"}):"";
+function rep(r){if(!r||!r.pattern)return "";const p=r.pattern,n=p.interval||1;const u={daily:"day",weekly:"week",absoluteMonthly:"month",relativeMonthly:"month",absoluteYearly:"year",relativeYearly:"year"}[p.type]||p.type;return n>1?`Every ${n} ${u}s`:`Every ${u}`+(p.daysOfWeek&&p.type==="weekly"&&p.daysOfWeek.length?" ("+p.daysOfWeek.join(", ")+")":"")}
+const steps=t=>(t.checklistItems||[]).map(c=>(c.isChecked?"[x] ":"[ ] ")+c.displayName);
+const stamp=()=>new Date().toISOString().slice(0,10);
+function dl(name,type,data){const b=new Blob([data],{type});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+function openBk(){const n=lists.reduce((k,l)=>k+l.tasks.length,0);$("bkn").textContent=lists.length+" lists and "+n+" tasks found. Pick a format (you can save all three):";$("bk").hidden=false}
+$("sv").onclick=openBk;$("bkx").onclick=()=>$("bk").hidden=true;
+$("bcsv").onclick=()=>{const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const rows=[["List","Task","Status","Important","Due date","Reminder","Repeats","Steps","Note","Categories","Created","Completed"]];
+ for(const l of lists)for(const t of l.tasks)rows.push([name(l),t.title,t.status==="completed"?"Completed":"Open",t.importance==="high"?"Yes":"",dd(t.dueDateTime),t.isReminderOn?dt(t.reminderDateTime):"",rep(t.recurrence),steps(t).join("\n"),strip(t.body&&t.body.content),(t.categories||[]).join(", "),t.createdDateTime?new Date(t.createdDateTime).toLocaleDateString():"",dd(t.completedDateTime)]);
+ dl("Microsoft To Do backup "+stamp()+".csv","text/csv;charset=utf-8","\ufeff"+rows.map(r=>r.map(q).join(",")).join("\r\n"))};
+$("bjson").onclick=()=>dl("Microsoft To Do backup "+stamp()+".json","application/json",JSON.stringify({savedAt:new Date().toISOString(),source:"Microsoft To Do via dolight.app/backup",lists:lists.map(l=>({name:name(l),isShared:l.isShared,isOwner:l.isOwner,wellknownListName:l.wellknownListName,tasks:l.tasks}))},null,2));
+$("bpdf").onclick=()=>{const w=open("","_blank");if(!w){alert("Please allow pop-ups for this page, then try again.");return}
+ const li=t=>`<li class="${t.status==="completed"?"d":""}"><span class="b">${t.status==="completed"?"&#10003;":""}</span><div><b>${esc(t.title)}</b>${t.importance==="high"?" &#9733;":""}<div class="m">${[t.dueDateTime?"Due "+dd(t.dueDateTime):"",t.isReminderOn?"Reminder "+dt(t.reminderDateTime):"",rep(t.recurrence),(t.categories||[]).join(", ")].filter(Boolean).map(esc).join(" · ")}</div>${steps(t).length?"<ul class='s'>"+steps(t).map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>":""}${strip(t.body&&t.body.content)?"<div class='n'>"+esc(strip(t.body.content)).replace(/\n/g,"<br>")+"</div>":""}</div></li>`;
+ w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Microsoft To Do backup ${stamp()}</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:14px/1.45 -apple-system,Segoe UI,Arial,sans-serif;color:#111;max-width:760px;margin:24px auto;padding:0 16px}h1{font-size:22px;margin:0}h2{font-size:18px;margin:26px 0 6px;border-bottom:2px solid #ffc83d;padding-bottom:4px;break-after:avoid}ul{list-style:none;padding:0;margin:0}li{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid #eee;break-inside:avoid}li.d b{text-decoration:line-through;color:#777}.b{width:16px;height:16px;border:1.5px solid #888;border-radius:50%;flex-shrink:0;font-size:11px;text-align:center;line-height:14px;margin-top:2px}.m{color:#555;font-size:12px}.s{margin:4px 0 0 4px}.s li{border:0;padding:1px 0;font-size:13px;color:#333}.n{background:#f6f4ee;border-radius:6px;padding:6px 8px;margin-top:4px;font-size:13px}.top{color:#666;font-size:12px;margin:4px 0 0}@media print{.np{display:none}}</style></head><body><p class="np" style="background:#fff6dc;padding:10px;border-radius:8px">To save as a PDF: in the print screen choose <b>Save as PDF</b> (on iPhone: tap Share, then Save to Files).</p><h1>My Microsoft To Do lists</h1><p class="top">Saved ${new Date().toLocaleString()} with dolight.app/backup. ${lists.length} lists.</p>${lists.map(l=>`<h2>${esc(name(l))}${l.isShared?" (shared list)":""}</h2>`+(l.tasks.length?`<ul>${[...l.tasks.filter(t=>t.status!=="completed"),...l.tasks.filter(t=>t.status==="completed")].map(li).join("")}</ul>`:"<p class='m'>No tasks</p>")).join("")}</body></html>`);
+ w.document.close();setTimeout(()=>{try{w.focus();w.print()}catch(e){}},600)};
+if(new URLSearchParams(location.search).get("mode")==="backup")sessionStorage.setItem("dl_mode","backup");
+if(sessionStorage.getItem("dl_mode")==="backup"){document.querySelector("#intro h1").textContent="Save a copy of your To Do lists";document.querySelector("#intro p").textContent="Sign in with the Microsoft account you use for To Do. Your lists load on this page, then you pick a spreadsheet, a printable PDF or a full backup file.";}
 $("signin").onclick=()=>app.loginRedirect({scopes:SCOPES,prompt:"select_account"});
 $("out").onclick=()=>app.logoutRedirect({postLogoutRedirectUri:"https://dolight.app/preview/"});
 $("menu").onclick=()=>$("side").classList.toggle("open");
